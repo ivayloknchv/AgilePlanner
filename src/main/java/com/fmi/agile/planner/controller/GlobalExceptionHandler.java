@@ -15,6 +15,7 @@ import com.fmi.agile.planner.exception.InvalidActionException;
 import jakarta.servlet.http.HttpServletRequest;
 
 public class GlobalExceptionHandler {
+
   @ExceptionHandler(value = { MethodArgumentNotValidException.class })
   @ResponseStatus(HttpStatus.BAD_REQUEST)
   public @ResponseBody ErrorResponse handleException(MethodArgumentNotValidException exception, HttpServletRequest request) {

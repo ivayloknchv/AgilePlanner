@@ -52,7 +52,7 @@ public class SecurityConfig {
         .authorizeHttpRequests(auth -> auth
             .requestMatchers("api/v1/admin").hasRole("ADMIN")
             .requestMatchers(HttpMethod.POST, "api/v1/projects").hasAnyRole("PROJECT_MANAGER")
-            .requestMatchers(HttpMethod.PUT, "api/v1/projects").hasAnyRole( "PROJECT_MANAGER")
+            .requestMatchers(HttpMethod.PUT, "api/v1/projects").hasAnyRole("PROJECT_MANAGER")
         ).httpBasic(Customizer.withDefaults());
 
     return http.build();

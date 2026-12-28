@@ -20,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/api/v1/comments")
 @RequiredArgsConstructor
 public class CommentController {
+
   private final CommentService commentService;
 
   @PutMapping("/{id}")

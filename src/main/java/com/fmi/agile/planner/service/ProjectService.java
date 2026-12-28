@@ -2,125 +2,27 @@ package com.fmi.agile.planner.service;
 
 import java.util.List;
 
-import org.springframework.stereotype.Service;
-
-import com.fmi.agile.planner.domain.Project;
 import com.fmi.agile.planner.dto.project.ProjectRequest;
 import com.fmi.agile.planner.dto.project.ProjectResponse;
 import com.fmi.agile.planner.dto.sprint.SprintResponse;
 import com.fmi.agile.planner.dto.sprint.summary.SprintSummaryResponse;
 import com.fmi.agile.planner.dto.task.TaskResponse;
-import com.fmi.agile.planner.exception.EntityNotFoundException;
-import com.fmi.agile.planner.exception.InvalidActionException;
-import com.fmi.agile.planner.exception.InvalidArgumentException;
-import com.fmi.agile.planner.mapper.ProjectMapper;
-import com.fmi.agile.planner.mapper.SprintMapper;
-import com.fmi.agile.planner.mapper.SprintSummaryMapper;
-import com.fmi.agile.planner.mapper.TaskMapper;
-import com.fmi.agile.planner.repository.ProjectRepository;
-import com.fmi.agile.planner.repository.SprintRepository;
-import com.fmi.agile.planner.repository.SprintSummaryRepository;
-import com.fmi.agile.planner.repository.TaskRepository;
-import com.fmi.agile.planner.util.AuthUtil;
-import com.fmi.agile.planner.util.Constants;
 import com.fmi.agile.planner.vo.ProjectStatus;
-import com.fmi.agile.planner.vo.SprintStatus;
-import lombok.RequiredArgsConstructor;
 
-@Service
-@RequiredArgsConstructor
-public class ProjectService {
-  private final AuthUtil authUtil;
-  private final ProjectMapper projectMapper;
-  private final ProjectRepository projectRepository;
-  private final TaskMapper taskMapper;
-  private final TaskRepository taskRepository;
-  private final SprintRepository sprintRepository;
-  private final SprintMapper sprintMapper;
-  private final SprintSummaryRepository sprintSummaryRepository;
-  private final SprintSummaryMapper sprintSummaryMapper;
+public interface ProjectService {
+  List<ProjectResponse> getProjects();
 
-  public List<ProjectResponse> getProjects() {
-    return projectRepository.findAll().stream().map(projectMapper::toDTO).toList();
-  }
+  ProjectResponse getProject(Long id);
 
-  public ProjectResponse getProject(Long id) {
-    if (id == null) {
-      throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
-    }
+  List<TaskResponse> getTasksByProjectId(Long id);
 
-    Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
-    return projectMapper.toDTO(project);
-  }
+  ProjectResponse createProject(ProjectRequest projectRequest);
 
-  public List<TaskResponse> getTasksByProjectId(Long id) {
-    if (id == null) {
-      throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
-    }
+  ProjectResponse updateProject(Long id, ProjectRequest projectRequest);
 
-    Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
-    return taskRepository.findTasksByProject(project).stream().map(taskMapper::toDTO).toList();
-  }
+  ProjectResponse updateProjectStatus(Long id, ProjectStatus projectStatus);
 
-  public ProjectResponse createProject(ProjectRequest projectRequest) {
-    if (projectRequest == null) {
-      throw new InvalidArgumentException(Constants.PROJECT_REQUEST_NULL);
-    } else if (authUtil.canCreateProject()) {
-      throw new InvalidActionException(Constants.CANNOT_CREATE_PROJECT);
-    }
+  List<SprintResponse> getActiveSprints(Long id);
 
-    Project project = projectMapper.toEntity(projectRequest);
-    projectRepository.save(project);
-    return projectMapper.toDTO(project);
-  }
-
-  public ProjectResponse updateProject(Long id, ProjectRequest projectRequest) {
-    if (id == null) {
-      throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
-    } else if (projectRequest == null) {
-      throw new InvalidArgumentException(Constants.PROJECT_REQUEST_NULL);
-    }
-
-    Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
-    if (!authUtil.canEditProject(project)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_PROJECT);
-    }
-
-    project = projectRepository.save(projectMapper.updateProjectEntity(project, projectRequest));
-    return projectMapper.toDTO(project);
-  }
-
-  public ProjectResponse updateProjectStatus(Long id, ProjectStatus projectStatus) {
-    if (id == null) {
-      throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
-    } else if (projectStatus == null) {
-      throw new InvalidArgumentException(Constants.PROJECT_STATUS_NULL);
-    }
-
-    Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
-    if (!authUtil.canEditProject(project)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_PROJECT);
-    }
-
-    project.setStatus(projectStatus);
-    projectRepository.save(project);
-    return projectMapper.toDTO(project);
-  }
-
-  public List<SprintResponse> getActiveSprints(Long id) {
-    if (id == null) {
-      throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
-    }
-
-    Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
-    return sprintRepository.getSprintsByProjectAndStatus(project, SprintStatus.ACTIVE).stream().map(sprintMapper::toDTO).toList();
-  }
-
-  public List<SprintSummaryResponse> getSprintsSummary(Long id) {
-    if (id == null) {
-      throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
-    }
-    Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
-    return sprintSummaryRepository.findByProject(project).stream().map(sprintSummaryMapper::toDTO).toList();
-  }
+  List<SprintSummaryResponse> getSprintsSummary(Long id);
 }
