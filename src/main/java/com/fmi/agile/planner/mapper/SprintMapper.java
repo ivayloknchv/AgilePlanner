@@ -11,6 +11,7 @@ import com.fmi.agile.planner.dto.sprint.SprintResponse;
 import com.fmi.agile.planner.dto.task.TaskResponse;
 import com.fmi.agile.planner.repository.SprintSummaryRepository;
 import com.fmi.agile.planner.repository.TaskRepository;
+import com.fmi.agile.planner.util.AuthUtil;
 import com.fmi.agile.planner.util.IDResolver;
 import com.fmi.agile.planner.vo.SprintStatus;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 @Component
 @RequiredArgsConstructor
 public class SprintMapper {
+  private final AuthUtil authUtil;
   private final IDResolver idResolver;
   private final TaskRepository taskRepository;
   private final UserMapper userMapper;
@@ -31,14 +33,13 @@ public class SprintMapper {
         .name(sprintRequest.name())
         .status(SprintStatus.FUTURE)
         .project(idResolver.resolveProject(sprintRequest.projectId()))
-        .owner(idResolver.resolveUser(sprintRequest.ownerId()))
+        .owner(authUtil.getLoggedUser())
         .build();
   }
 
   public Sprint updateSprintEntity(Sprint sprint, SprintRequest sprintRequest) {
     sprint.setName(sprintRequest.name());
     sprint.setProject(idResolver.resolveProject(sprintRequest.projectId()));
-    sprint.setOwner(idResolver.resolveUser(sprintRequest.ownerId()));
 
     return sprint;
   }

@@ -5,12 +5,14 @@ import org.springframework.stereotype.Component;
 import com.fmi.agile.planner.domain.Comment;
 import com.fmi.agile.planner.dto.comment.CommentRequest;
 import com.fmi.agile.planner.dto.comment.CommentResponse;
+import com.fmi.agile.planner.util.AuthUtil;
 import com.fmi.agile.planner.util.IDResolver;
 import lombok.RequiredArgsConstructor;
 
 @Component
 @RequiredArgsConstructor
 public class CommentMapper {
+  private final AuthUtil authUtil;
   private final UserMapper userMapper;
   private final IDResolver idResolver;
 
@@ -18,7 +20,7 @@ public class CommentMapper {
     return Comment
         .builder()
         .task(idResolver.resolveTask(taskId))
-        .user(idResolver.resolveUser(commentRequest.userId()))
+        .user(authUtil.getLoggedUser())
         .content(commentRequest.content())
         .build();
   }
