@@ -1,0 +1,47 @@
+package com.fmi.agile.planner.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.fmi.agile.planner.domain.User;
+import com.fmi.agile.planner.dto.user.UserRequest;
+import com.fmi.agile.planner.dto.user.UserResponse;
+import com.fmi.agile.planner.exception.EntityNotFoundException;
+import com.fmi.agile.planner.exception.InvalidArgumentException;
+import com.fmi.agile.planner.mapper.UserMapper;
+import com.fmi.agile.planner.repository.UserRepository;
+import com.fmi.agile.planner.util.Constants;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+  private final UserMapper userMapper;
+  private final UserRepository userRepository;
+
+  public List<UserResponse> getUsers() {
+    return userRepository.findAll().stream().map(userMapper::toDTO).toList();
+  }
+
+  public UserResponse getUser(Long id) {
+    if (id == null) {
+      throw new InvalidArgumentException(Constants.USER_ID_NULL);
+    }
+
+    User user = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.USER_NOT_FOUND, id)));
+    return userMapper.toDTO(user);
+  }
+
+  public UserResponse updateUser(Long id, UserRequest userRequest) {
+    if (id == null) {
+      throw new InvalidArgumentException(Constants.USER_ID_NULL);
+    } else if (userRequest == null) {
+      throw new InvalidArgumentException(Constants.USER_REQUEST_NULL);
+    }
+
+    User user = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.USER_NOT_FOUND, id)));
+    userRepository.save(userMapper.updateUserEntity(user, userRequest));
+    return userMapper.toDTO(user);
+  }
+}

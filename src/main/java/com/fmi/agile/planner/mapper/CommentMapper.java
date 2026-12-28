@@ -1,0 +1,35 @@
+package com.fmi.agile.planner.mapper;
+
+import org.springframework.stereotype.Component;
+
+import com.fmi.agile.planner.domain.Comment;
+import com.fmi.agile.planner.dto.comment.CommentRequest;
+import com.fmi.agile.planner.dto.comment.CommentResponse;
+import com.fmi.agile.planner.util.IDResolver;
+import lombok.RequiredArgsConstructor;
+
+@Component
+@RequiredArgsConstructor
+public class CommentMapper {
+  private final UserMapper userMapper;
+  private final IDResolver idResolver;
+
+  public Comment toEntity(Long taskId, CommentRequest commentRequest) {
+    return Comment
+        .builder()
+        .task(idResolver.resolveTask(taskId))
+        .user(idResolver.resolveUser(commentRequest.userId()))
+        .content(commentRequest.content())
+        .build();
+  }
+
+  public Comment updateCommentEntity(Comment comment, CommentRequest commentRequest) {
+    comment.setContent(commentRequest.content());
+    return comment;
+  }
+
+  public CommentResponse toDTO(Comment comment) {
+    return new CommentResponse(comment.getTask().getId(), userMapper.toUserData(comment.getUser()), comment.getContent(), comment.getCreatedAt(), comment.getModifiedAt());
+  }
+
+}
