@@ -30,8 +30,7 @@ public class TaskMapper {
         .description(taskRequest.description())
         .project(idResolver.resolveProject(taskRequest.projectId()))
         .reporter(idResolver.resolveUser(taskRequest.reporterId()))
-        .assignee(idResolver.resolveUser(taskRequest.assigneeId()))
-        .estimatedEffort(Optional.ofNullable(taskRequest.estimatedEffort()).orElse(0))
+        .assignee(Optional.ofNullable(taskRequest.assigneeId()).map(idResolver::resolveUser).orElse(null))
         .status(TaskStatus.TO_DO)
         .build();
   }
@@ -43,8 +42,7 @@ public class TaskMapper {
     task.setDescription(taskRequest.description());
     task.setProject(idResolver.resolveProject(taskRequest.projectId()));
     task.setReporter(idResolver.resolveUser(taskRequest.reporterId()));
-    task.setAssignee(idResolver.resolveUser(taskRequest.assigneeId()));
-    task.setEstimatedEffort(Optional.ofNullable(taskRequest.estimatedEffort()).orElse(0));
+    task.setAssignee(Optional.ofNullable(taskRequest.assigneeId()).map(idResolver::resolveUser).orElse(null));
 
     return task;
   }
@@ -60,7 +58,6 @@ public class TaskMapper {
         task.getSprints().stream().map(Sprint::getName).toList(),
         userMapper.toUserData(task.getReporter()),
         userMapper.toUserData(task.getAssignee()),
-        task.getEstimatedEffort(),
         task.getStatus(),
         commentRepository.findCommentsByTask(task).stream().map(commentMapper::toDTO).toList(),
         task.getCreatedAt(),

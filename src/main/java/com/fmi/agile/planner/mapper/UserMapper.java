@@ -5,7 +5,6 @@ import org.springframework.stereotype.Component;
 
 import com.fmi.agile.planner.domain.User;
 import com.fmi.agile.planner.dto.user.UserData;
-import com.fmi.agile.planner.dto.user.UserRegisterRequest;
 import com.fmi.agile.planner.dto.user.UserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.repository.ProjectRepository;
@@ -19,13 +18,13 @@ public class UserMapper {
   private final ProjectMapper projectMapper;
   private final PasswordEncoder passwordEncoder;
 
-  public User toEntity(UserRegisterRequest userRegisterRequest) {
+  public User toEntity(UserRequest userRegister) {
     return User.builder()
-        .firstName(userRegisterRequest.firstName())
-        .lastName(userRegisterRequest.lastName())
-        .username(userRegisterRequest.username())
-        .role(userRegisterRequest.role())
-        .password(passwordEncoder.encode(userRegisterRequest.password()))
+        .firstName(userRegister.firstName())
+        .lastName(userRegister.lastName())
+        .username(userRegister.username())
+        .role(userRegister.role())
+        .password(passwordEncoder.encode(userRegister.password()))
         .status(UserStatus.PENDING)
         .build();
   }

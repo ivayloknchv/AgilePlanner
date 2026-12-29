@@ -20,7 +20,6 @@ public record TaskResponse(
     List<String> sprints,
     UserData reporter,
     UserData assignee,
-    int estimatedEffort,
     TaskStatus status,
     List<CommentResponse> comments,
     LocalDateTime created,

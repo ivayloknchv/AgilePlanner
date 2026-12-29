@@ -43,7 +43,4 @@ public class SprintSummary {
 
   @Column(name = "resolved_bugs", nullable = false)
   private int resolvedBugs;
-
-  @Column(name = "total_estimated_effort", nullable = false)
-  private int totalEstimatedEffort;
 }

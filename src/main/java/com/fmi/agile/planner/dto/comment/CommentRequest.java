@@ -1,7 +1,7 @@
 package com.fmi.agile.planner.dto.comment;
 
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 
 public record CommentRequest(
-    @NotNull(message = "Comment content cannot be null or blank.") String content) {
+    @NotBlank(message = "Comment content cannot be null or blank.") String content) {
 }

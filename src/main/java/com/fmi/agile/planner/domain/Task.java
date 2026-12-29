@@ -65,15 +65,12 @@ public class Task {
   private Set<Sprint> sprints;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "reporter_id")
+  @JoinColumn(name = "reporter_id", nullable = false)
   private User reporter;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "assignee_id")
   private User assignee;
-
-  @Column(name = "estimated_effort")
-  private int estimatedEffort;
 
   @Enumerated(EnumType.STRING)
   @Column(name = "status", nullable = false)

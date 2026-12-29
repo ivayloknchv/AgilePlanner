@@ -17,8 +17,7 @@ public class CommentMapper {
   private final IDResolver idResolver;
 
   public Comment toEntity(Long taskId, CommentRequest commentRequest) {
-    return Comment
-        .builder()
+    return Comment.builder()
         .task(idResolver.resolveTask(taskId))
         .user(authUtil.getLoggedUser())
         .content(commentRequest.content())

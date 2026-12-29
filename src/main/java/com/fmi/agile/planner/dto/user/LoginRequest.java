@@ -1,0 +1,10 @@
+package com.fmi.agile.planner.dto.user;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public record LoginRequest(
+    @NotBlank(message = "Username cannot be null or blank.") @Pattern(regexp = "^[a-zA-Z0-9._-]+$", message = "Username must consist of alphanumeric characters, underscores (_), hyphens (-) and dots (.).") @Size(max = 32, message = "Username must be maximum 32 characters long.") String username,
+    @NotBlank(message = "Password cannot be null or blank.") @Pattern(regexp = "^(?=.*\\d)(?=.*[^a-zA-Z0-9]).{8,64}$", message = "Password must contain at least one digit and one special symbol.") @Size(min = 8, max = 64, message = "Password must be between 8 and 64 characters long.") String password) {
+}

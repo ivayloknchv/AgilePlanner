@@ -28,7 +28,13 @@ public class ProjectMapper {
   }
 
   public Project toEntity(ProjectRequest projectRequest) {
-    return Project.builder().name(projectRequest.name()).description(projectRequest.description()).status(ProjectStatus.TO_DO).lead(idResolver.resolveUser(projectRequest.leadId())).members(toProjectParticipants(projectRequest.membersIds())).build();
+    return Project.builder()
+        .name(projectRequest.name())
+        .description(projectRequest.description())
+        .status(ProjectStatus.TO_DO)
+        .lead(idResolver.resolveUser(projectRequest.leadId()))
+        .members(toProjectParticipants(projectRequest.membersIds()))
+        .build();
   }
 
   public Project updateProjectEntity(Project project, ProjectRequest projectRequest) {

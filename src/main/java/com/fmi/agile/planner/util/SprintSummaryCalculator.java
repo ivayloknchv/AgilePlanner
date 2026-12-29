@@ -27,15 +27,10 @@ public class SprintSummaryCalculator {
         .finishedTasks(countTasksByPredicate(sprintTasks, task -> task.getStatus() == TaskStatus.DONE))
         .unfinishedTasks(countTasksByPredicate(sprintTasks, task -> task.getStatus() != TaskStatus.DONE))
         .resolvedBugs(countTasksByPredicate(sprintTasks, task -> task.getType() == TaskType.BUG && task.getStatus() == TaskStatus.DONE))
-        .totalEstimatedEffort(calculateTotalEstimatedEffort(sprintTasks))
         .build();
   }
 
   private int countTasksByPredicate(List<Task> sprintTasks, Predicate<Task> predicate) {
     return (int) sprintTasks.stream().filter(predicate).count();
-  }
-
-  private int calculateTotalEstimatedEffort(List<Task> sprintTasks) {
-    return sprintTasks.stream().map(Task::getEstimatedEffort).reduce(0, Integer::sum);
   }
 }
