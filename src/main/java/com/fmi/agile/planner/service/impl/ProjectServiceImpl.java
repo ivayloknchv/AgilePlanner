@@ -71,7 +71,7 @@ public class ProjectServiceImpl implements ProjectService {
   public ProjectResponse createProject(ProjectRequest projectRequest) {
     if (projectRequest == null) {
       throw new InvalidArgumentException(Constants.PROJECT_REQUEST_NULL);
-    } else if (authUtil.canCreateProject()) {
+    } else if (!authUtil.canCreateProject()) {
       throw new InvalidActionException(Constants.CANNOT_CREATE_PROJECT);
     } else if (projectRepository.existsByName(projectRequest.name())) {
       throw new DuplicateEntityException(String.format(Constants.PROJECT_ALREADY_EXISTS, projectRequest.name()));

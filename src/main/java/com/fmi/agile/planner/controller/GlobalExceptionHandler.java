@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.fmi.agile.planner.dto.ErrorResponse;
 import com.fmi.agile.planner.exception.DuplicateEntityException;
@@ -16,6 +17,7 @@ import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.exception.InvalidActionException;
 import jakarta.servlet.http.HttpServletRequest;
 
+@RestControllerAdvice
 public class GlobalExceptionHandler {
 
   @ExceptionHandler(value = { MethodArgumentNotValidException.class })
