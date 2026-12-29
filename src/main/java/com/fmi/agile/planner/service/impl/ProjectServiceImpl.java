@@ -10,6 +10,7 @@ import com.fmi.agile.planner.dto.project.ProjectResponse;
 import com.fmi.agile.planner.dto.sprint.SprintResponse;
 import com.fmi.agile.planner.dto.sprint.summary.SprintSummaryResponse;
 import com.fmi.agile.planner.dto.task.TaskResponse;
+import com.fmi.agile.planner.exception.DuplicateEntityException;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.exception.InvalidActionException;
 import com.fmi.agile.planner.exception.InvalidArgumentException;
@@ -72,6 +73,8 @@ public class ProjectServiceImpl implements ProjectService {
       throw new InvalidArgumentException(Constants.PROJECT_REQUEST_NULL);
     } else if (authUtil.canCreateProject()) {
       throw new InvalidActionException(Constants.CANNOT_CREATE_PROJECT);
+    } else if (projectRepository.existsByName(projectRequest.name())) {
+      throw new DuplicateEntityException(String.format(Constants.PROJECT_ALREADY_EXISTS, projectRequest.name()));
     }
 
     Project project = projectMapper.toEntity(projectRequest);
@@ -90,6 +93,8 @@ public class ProjectServiceImpl implements ProjectService {
     Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
     if (!authUtil.canEditProject(project)) {
       throw new InvalidActionException(Constants.CANNOT_EDIT_PROJECT);
+    } else if (!project.getName().equals(projectRequest.name()) && projectRepository.existsByName(projectRequest.name())) {
+      throw new DuplicateEntityException(String.format(Constants.PROJECT_ALREADY_EXISTS, project.getName()));
     }
 
     project = projectRepository.save(projectMapper.updateProjectEntity(project, projectRequest));

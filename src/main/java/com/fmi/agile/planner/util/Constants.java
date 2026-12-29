@@ -2,11 +2,16 @@ package com.fmi.agile.planner.util;
 
 public class Constants {
 
+  public static final String CANNOT_SELF_REGISTER_AS_ADMIN = "You cannot self register as an admin.";
+
+  public static final String USER_DEACTIVATED = "User '%s' is deactivated.";
   public static final String TASK_ID_NULL = "Task Id cannot be null";
   public static final String TASK_IDS_NULL = "Task Ids list cannot be null.";
   public static final String TASK_STATUS_NULL = "Task status cannot be null.";
   public static final String TASK_REQUEST_NULL = "Task request cannot be null.";
   public static final String TASK_NOT_FOUND = "Task with Id '%d' cannot be found.";
+  public static final String CANNOT_CREATE_USER = "Cannot create users.";
+  public static final String CANNOT_EDIT_USER = "Cannot edit the user.";
 
   public static final String CANNOT_CREATE_TASK = "User cannot create tasks.";
   public static final String CANNOT_EDIT_TASK = "User cannot edit the task.";
@@ -28,10 +33,11 @@ public class Constants {
   public static final String CANNOT_EDIT_PROJECT = "User cannot edit the project.";
 
   public static final String USER_ID_NULL = "User Id cannot be null";
+  public static final String USERNAME_NULL_OR_BLANK = "Username cannot be null or blank";
   public static final String USER_NOT_FOUND = "User with Id '%d' cannot be found.";
+  public static final String USER_WITH_USERNAME_NOT_FOUND = "User with username '%s' cannot be found.";
   public static final String USER_REQUEST_NULL = "User request cannot be null.";
   public static final String USER_ALREADY_EXISTS = "User with username '%s' already exists";
-  public static final String USER_CANNOT_BE_MODIFIED = "User with Id '%d' cannot be modified.";
 
   public static final String SPRINT_ID_NULL = "Sprint Id cannot be null";
   public static final String SPRINT_REQUEST_NULL = "Sprint request cannot be null.";
@@ -42,6 +48,13 @@ public class Constants {
 
   public static final String DEFAULT_ADMIN_NAME = "Admin";
   public static final String DEFAULT_ADMIN_USERNAME = "admin";
+
+  public static final String AUTHORIZATION_HEADER = "Authorization";
+  public static final String BEARER_PREFIX = "Bearer ";
+  public static final int BEARER_TOKEN_BEGIN_INDEX = 7;
+  public static final String UNABLE_TO_GET_JWT_TOKEN = "Unable to get JWT token.";
+  public static final String EXPIRED_JWT_TOKEN = "JWT token has expired.";
+  public static final String WRONG_JWT_PREFIX = "JWT token does not begin with 'Bearer ' prefix.";
 
   private Constants() {
   }

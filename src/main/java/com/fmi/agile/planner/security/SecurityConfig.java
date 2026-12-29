@@ -3,7 +3,6 @@ package com.fmi.agile.planner.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -20,21 +19,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class SecurityConfig {
 
-  private final CustomUserDetailsService customUserDetailsService;
-
-  @Bean
-  public UserDetailsService userDetailsService() {
-    return customUserDetailsService;
-  }
-
-  @Bean
-  public DaoAuthenticationProvider authenticationProvider() {
-
-    DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-    provider.setUserDetailsService(customUserDetailsService);
-    provider.setPasswordEncoder(passwordEncoder());
-    return provider;
-  }
+  private final UserDetailsService userDetailsService;
 
   @Bean
   public PasswordEncoder passwordEncoder() {
@@ -53,7 +38,8 @@ public class SecurityConfig {
             .requestMatchers("api/v1/admin").hasRole("ADMIN")
             .requestMatchers(HttpMethod.POST, "api/v1/projects").hasAnyRole("PROJECT_MANAGER")
             .requestMatchers(HttpMethod.PUT, "api/v1/projects").hasAnyRole("PROJECT_MANAGER")
-        ).httpBasic(Customizer.withDefaults());
+        ).userDetailsService(userDetailsService)
+        .httpBasic(Customizer.withDefaults());
 
     return http.build();
   }

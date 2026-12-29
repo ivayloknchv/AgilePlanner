@@ -1,4 +1,4 @@
-package com.fmi.agile.planner.dto.user;
+package com.fmi.agile.planner.dto.login;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

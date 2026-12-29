@@ -28,6 +28,30 @@ public class AuthUtil {
     return null;
   }
 
+  public boolean canCreateUser() {
+    User loggedUser = getLoggedUser();
+    if (loggedUser == null) {
+      return true;
+    }
+
+    return loggedUser.getRole() == UserRole.ADMIN && loggedUser.getStatus() == UserStatus.ACTIVE;
+  }
+
+  public boolean canEditUser(User user) {
+    User loggedUser = getLoggedUser();
+    if (loggedUser == null) {
+      return false;
+    }
+
+    if (loggedUser.getStatus() != UserStatus.ACTIVE) {
+      return false;
+    } else if (loggedUser.equals(user)) {
+      return true;
+    }
+
+    return user.getRole() == UserRole.ADMIN && !user.equals(loggedUser);
+  }
+
   public boolean canCreateProject() {
     User loggedUser = getLoggedUser();
     if (loggedUser == null || loggedUser.getStatus() != UserStatus.ACTIVE) {

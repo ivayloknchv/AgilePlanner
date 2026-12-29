@@ -10,7 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import com.fmi.agile.planner.domain.User;
 
 public class CustomUserDetails implements UserDetails {
-  private final User user;
+  private final transient User user;
 
   public CustomUserDetails(User user) {
     this.user = user;

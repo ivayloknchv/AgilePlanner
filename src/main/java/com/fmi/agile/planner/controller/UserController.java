@@ -33,7 +33,7 @@ public class UserController {
   @GetMapping("/{id}")
   @ResponseStatus(HttpStatus.OK)
   public ResponseEntity<UserResponse> getUser(@PathVariable Long id) {
-    return ResponseEntity.ok(service.getUser(id));
+    return ResponseEntity.ok(service.getUserById(id));
   }
 
   @PutMapping("/{id}")

@@ -3,6 +3,7 @@ package com.fmi.agile.planner.controller;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 import com.fmi.agile.planner.dto.ErrorResponse;
+import com.fmi.agile.planner.exception.DuplicateEntityException;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.exception.InvalidActionException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -39,6 +41,18 @@ public class GlobalExceptionHandler {
   @ResponseStatus(HttpStatus.NOT_FOUND)
   public @ResponseBody ErrorResponse handleException(EntityNotFoundException exception, HttpServletRequest request) {
     return new ErrorResponse(HttpStatus.NOT_FOUND.value(), exception.getMessage(), request.getRequestURI());
+  }
+
+  @ExceptionHandler(value = { DuplicateEntityException.class })
+  @ResponseStatus(HttpStatus.CONFLICT)
+  public @ResponseBody ErrorResponse handleException(DuplicateEntityException exception, HttpServletRequest request) {
+    return new ErrorResponse(HttpStatus.CONFLICT.value(), exception.getMessage(), request.getRequestURI());
+  }
+
+  @ExceptionHandler(value = { BadCredentialsException.class })
+  @ResponseStatus(HttpStatus.UNAUTHORIZED)
+  public @ResponseBody ErrorResponse handleException(BadCredentialsException exception, HttpServletRequest request) {
+    return new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), exception.getMessage(), request.getRequestURI());
   }
 
   @ExceptionHandler(value = { Exception.class })

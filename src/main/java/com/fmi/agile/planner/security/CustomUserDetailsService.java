@@ -6,7 +6,12 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.fmi.agile.planner.domain.User;
+import com.fmi.agile.planner.exception.EntityNotFoundException;
+import com.fmi.agile.planner.exception.InvalidActionException;
 import com.fmi.agile.planner.repository.UserRepository;
+import com.fmi.agile.planner.util.Constants;
+import com.fmi.agile.planner.vo.UserStatus;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -20,7 +25,14 @@ public class CustomUserDetailsService implements UserDetailsService {
 
   @Override
   public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-    return userRepository.findByUsername(username).map(CustomUserDetails::new)
-        .orElseThrow(() -> new IllegalArgumentException(String.format("User with username %s cannot be found.", username)));
+    User user = userRepository.findByUsername(username).orElseThrow(() -> new EntityNotFoundException(
+        String.format(Constants.USER_WITH_USERNAME_NOT_FOUND, username))
+    );
+
+    if (user.getStatus() == UserStatus.DEACTIVATED) {
+      throw new InvalidActionException(String.format(Constants.USER_DEACTIVATED, username));
+    }
+
+    return new CustomUserDetails(user);
   }
 }
