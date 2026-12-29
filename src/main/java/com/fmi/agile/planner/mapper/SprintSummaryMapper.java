@@ -14,7 +14,6 @@ public class SprintSummaryMapper {
         sprintSummary.getProject().getName(),
         sprintSummary.getFinishedTasks(),
         sprintSummary.getUnfinishedTasks(),
-        sprintSummary.getResolvedBugs(),
-        sprintSummary.getTotalEstimatedEffort());
+        sprintSummary.getResolvedBugs());
   }
 }

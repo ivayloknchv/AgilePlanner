@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.fmi.agile.planner.dto.user.UserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -38,7 +39,7 @@ public class UserController {
 
   @PutMapping("/{id}")
   @ResponseStatus(HttpStatus.OK)
-  public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @RequestBody UserRequest userRequest) {
+  public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @Valid @RequestBody UserRequest userRequest) {
     return ResponseEntity.ok(service.updateUser(id, userRequest));
   }
 }

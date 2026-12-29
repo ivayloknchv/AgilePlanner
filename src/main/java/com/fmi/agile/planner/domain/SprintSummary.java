@@ -16,7 +16,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "sprint_summary")
+@Table(name = "sprint_summaries")
 @Data
 @Builder
 @NoArgsConstructor

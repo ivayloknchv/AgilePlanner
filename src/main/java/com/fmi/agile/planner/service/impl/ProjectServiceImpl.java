@@ -94,7 +94,7 @@ public class ProjectServiceImpl implements ProjectService {
     if (!authUtil.canEditProject(project)) {
       throw new InvalidActionException(Constants.CANNOT_EDIT_PROJECT);
     } else if (!project.getName().equals(projectRequest.name()) && projectRepository.existsByName(projectRequest.name())) {
-      throw new DuplicateEntityException(String.format(Constants.PROJECT_ALREADY_EXISTS, project.getName()));
+      throw new DuplicateEntityException(String.format(Constants.PROJECT_ALREADY_EXISTS, projectRequest.name()));
     }
 
     project = projectRepository.save(projectMapper.updateProjectEntity(project, projectRequest));

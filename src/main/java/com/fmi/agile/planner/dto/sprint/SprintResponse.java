@@ -18,7 +18,7 @@ public record SprintResponse(
     ProjectInfo project,
     UserData creator,
     List<TaskResponse> sprintTasks,
-    LocalDateTime createAt,
+    LocalDateTime createdAt,
     LocalDateTime modifiedAt,
     SprintSummaryResponse sprintSummary) {
 }

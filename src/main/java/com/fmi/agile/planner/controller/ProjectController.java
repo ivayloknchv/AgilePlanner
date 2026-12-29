@@ -29,7 +29,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ProjectController {
 
-  private ProjectService service;
+  private final ProjectService service;
 
   @GetMapping
   @ResponseStatus(HttpStatus.OK)

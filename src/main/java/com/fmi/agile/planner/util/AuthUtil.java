@@ -49,7 +49,7 @@ public class AuthUtil {
       return true;
     }
 
-    return user.getRole() == UserRole.ADMIN && !user.equals(loggedUser);
+    return user.getRole() == UserRole.ADMIN && loggedUser.getRole() == UserRole.ADMIN;
   }
 
   public boolean canCreateProject() {

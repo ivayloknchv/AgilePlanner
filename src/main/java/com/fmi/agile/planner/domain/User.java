@@ -21,7 +21,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "user")
+@Table(name = "users")
 @Data
 @Builder
 @NoArgsConstructor
@@ -45,7 +45,7 @@ public class User {
   @Column(name = "role", nullable = false)
   private UserRole role;
 
-  @Column(name = "password", nullable = false, length = 64)
+  @Column(name = "password", nullable = false)
   private String password;
 
   @Enumerated(EnumType.STRING)

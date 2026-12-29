@@ -22,7 +22,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "sprint")
+@Table(name = "sprints")
 @Data
 @Builder
 @NoArgsConstructor
@@ -40,10 +40,10 @@ public class Sprint {
   @Column(name = "status", nullable = false)
   private SprintStatus status;
 
-  @Column(name = "start", nullable = false)
+  @Column(name = "start")
   private LocalDateTime start;
 
-  @Column(name = "end", nullable = false)
+  @Column(name = "end")
   private LocalDateTime end;
 
   @ManyToOne

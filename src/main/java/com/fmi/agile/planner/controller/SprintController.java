@@ -38,7 +38,7 @@ public class SprintController {
 
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
-  public ResponseEntity<SprintResponse> createSprint(@Valid @NotNull @RequestBody SprintRequest sprintRequest) {
+  public ResponseEntity<SprintResponse> createSprint(@Valid @RequestBody SprintRequest sprintRequest) {
     return ResponseEntity.status(HttpStatus.CREATED).body(service.createSprint(sprintRequest));
   }
 
