@@ -21,6 +21,7 @@ public class Constants {
 
   public static final String PROJECT_ID_NULL = "Project Id cannot be null";
   public static final String PROJECT_NOT_FOUND = "Project with Id '%d' cannot be found.";
+  public static final String PROJECT_ALREADY_EXISTS = "Project with name '%s' already exists";
   public static final String PROJECT_STATUS_NULL = "Project status cannot be null.";
   public static final String PROJECT_REQUEST_NULL = "Project request cannot be null.";
   public static final String CANNOT_CREATE_PROJECT = "User cannot create projects.";
@@ -29,6 +30,7 @@ public class Constants {
   public static final String USER_ID_NULL = "User Id cannot be null";
   public static final String USER_NOT_FOUND = "User with Id '%d' cannot be found.";
   public static final String USER_REQUEST_NULL = "User request cannot be null.";
+  public static final String USER_ALREADY_EXISTS = "User with username '%s' already exists";
   public static final String USER_CANNOT_BE_MODIFIED = "User with Id '%d' cannot be modified.";
 
   public static final String SPRINT_ID_NULL = "Sprint Id cannot be null";
@@ -37,6 +39,9 @@ public class Constants {
   public static final String SPRINT_NOT_FOUND = "Sprint with Id '%d' cannot be found.";
   public static final String CANNOT_CREATE_SPRINT = "User cannot create sprints.";
   public static final String CANNOT_EDIT_SPRINT = "User cannot edit the sprints.";
+
+  public static final String DEFAULT_ADMIN_NAME = "Admin";
+  public static final String DEFAULT_ADMIN_USERNAME = "admin";
 
   private Constants() {
   }
