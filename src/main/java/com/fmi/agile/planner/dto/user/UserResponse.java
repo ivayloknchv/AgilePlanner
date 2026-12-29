@@ -14,7 +14,6 @@ public record UserResponse(
     UserRole role,
     List<ProjectInfo> ledProjects,
     List<ProjectInfo> projects,
-    String email,
     LocalDateTime createdAt,
     LocalDateTime modifiedAt) {
 }

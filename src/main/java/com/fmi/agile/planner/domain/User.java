@@ -45,9 +45,6 @@ public class User {
   @Column(name = "role", nullable = false)
   private UserRole role;
 
-  @Column(name = "email", nullable = false, unique = true)
-  private String email;
-
   @Column(name = "password", nullable = false)
   private String password;
 

@@ -25,7 +25,6 @@ public class UserMapper {
         .lastName(userRegisterRequest.lastName())
         .username(userRegisterRequest.username())
         .role(userRegisterRequest.role())
-        .email(userRegisterRequest.email())
         .password(passwordEncoder.encode(userRegisterRequest.password()))
         .status(UserStatus.PENDING)
         .build();
@@ -39,7 +38,6 @@ public class UserMapper {
     user.setFirstName(userRequest.firstName());
     user.setLastName(userRequest.lastName());
     user.setUsername(userRequest.username());
-    user.setEmail(userRequest.email());
     user.setPassword(passwordEncoder.encode(userRequest.password()));
     return user;
   }
@@ -53,7 +51,6 @@ public class UserMapper {
         user.getRole(),
         projectRepository.findByLead(user).stream().map(projectMapper::toProjectInfo).toList(),
         projectRepository.findByMember(user).stream().map(projectMapper::toProjectInfo).toList(),
-        user.getEmail(),
         user.getCreatedAt(),
         user.getModifiedAt());
   }
