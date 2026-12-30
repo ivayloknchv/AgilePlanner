@@ -5,7 +5,8 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.fmi.agile.planner.domain.User;
-import com.fmi.agile.planner.dto.user.UserRequest;
+import com.fmi.agile.planner.dto.user.CreateUserRequest;
+import com.fmi.agile.planner.dto.user.UpdateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.exception.DuplicateEntityException;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
@@ -16,7 +17,6 @@ import com.fmi.agile.planner.repository.UserRepository;
 import com.fmi.agile.planner.service.UserService;
 import com.fmi.agile.planner.util.AuthUtil;
 import com.fmi.agile.planner.util.Constants;
-import com.fmi.agile.planner.vo.UserStatus;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -51,7 +51,7 @@ public class UserServiceImpl implements UserService {
   }
 
   @Override
-  public UserResponse crateUser(UserRequest userRequest) {
+  public UserResponse crateUser(CreateUserRequest userRequest) {
     if (userRequest == null) {
       throw new InvalidArgumentException(Constants.USER_REQUEST_NULL);
     } else if (!authUtil.canCreateUser()) {
@@ -66,7 +66,7 @@ public class UserServiceImpl implements UserService {
   }
 
   @Override
-  public UserResponse updateUser(Long id, UserRequest userRequest) {
+  public UserResponse updateUser(Long id, UpdateUserRequest userRequest) {
     if (id == null) {
       throw new InvalidArgumentException(Constants.USER_ID_NULL);
     } else if (userRequest == null) {
@@ -82,34 +82,5 @@ public class UserServiceImpl implements UserService {
 
     userRepository.save(userMapper.updateUserEntity(user, userRequest));
     return userMapper.toDTO(user);
-  }
-
-  @Override
-  public List<UserResponse> getPendingUsers() {
-    return userRepository.findByStatus(UserStatus.PENDING).stream().map(userMapper::toDTO).toList();
-  }
-
-  @Override
-  public UserResponse activateUser(Long id) {
-    return updateUserStatus(id, UserStatus.ACTIVE);
-  }
-
-  @Override
-  public UserResponse deactivateUser(Long id) {
-    return updateUserStatus(id, UserStatus.DEACTIVATED);
-  }
-
-  private UserResponse updateUserStatus(Long id, UserStatus targetStatus) {
-    if (id == null) {
-      throw new InvalidArgumentException(Constants.USER_ID_NULL);
-    }
-
-    User user = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.USER_NOT_FOUND, id)));
-    if (!authUtil.canEditUser(user)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_USER);
-    }
-
-    user.setStatus(targetStatus);
-    return userMapper.toDTO(userRepository.save(user));
   }
 }

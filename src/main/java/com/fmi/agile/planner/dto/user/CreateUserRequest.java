@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-public record UserRequest(
+public record CreateUserRequest(
     @NotBlank(message = "First name cannot be null or blank.") @Size(max = 32, message = "First name must be maximum 32 characters long.") String firstName,
     @NotBlank(message = "Last name cannot be null or blank.") @Size(max = 32, message = "Last name must be maximum 32 characters long.") String lastName,
     @NotBlank(message = "Username cannot be null or blank.") @Pattern(regexp = "^[a-zA-Z0-9._-]+$", message = "Username must consist of alphanumeric characters, underscores (_), hyphens (-) and dots (.).") @Size(max = 32, message = "Username must be maximum 32 characters long.") String username,

@@ -2,7 +2,8 @@ package com.fmi.agile.planner.service;
 
 import java.util.List;
 
-import com.fmi.agile.planner.dto.user.UserRequest;
+import com.fmi.agile.planner.dto.user.CreateUserRequest;
+import com.fmi.agile.planner.dto.user.UpdateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 
 public interface UserService {
@@ -13,13 +14,7 @@ public interface UserService {
 
   UserResponse getUserById(Long id);
 
-  UserResponse crateUser(UserRequest userRequest);
+  UserResponse crateUser(CreateUserRequest userRequest);
 
-  UserResponse updateUser(Long id, UserRequest userRequest);
-
-  List<UserResponse> getPendingUsers();
-
-  UserResponse activateUser(Long id);
-
-  UserResponse deactivateUser(Long id);
+  UserResponse updateUser(Long id, UpdateUserRequest userRequest);
 }

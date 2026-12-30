@@ -14,9 +14,9 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.fmi.agile.planner.dto.user.UserRequest;
+import com.fmi.agile.planner.dto.user.UserAdminRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
-import com.fmi.agile.planner.service.UserService;
+import com.fmi.agile.planner.service.AdminService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -25,37 +25,37 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AdminController {
 
-  private final UserService userService;
+  private final AdminService adminService;
 
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
-  public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserRequest userRequest) {
-    UserResponse userResponse = userService.crateUser(userRequest);
+  public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserAdminRequest userRequest) {
+    UserResponse userResponse = adminService.createUser(userRequest);
     return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentContextPath().path("/api/v1/users/{id}").buildAndExpand(userResponse.id()).toUri()).body(userResponse);
   }
 
   @PutMapping("/{id}")
   @ResponseStatus(HttpStatus.OK)
-  public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @Valid @RequestBody UserRequest userRequest) {
-    return ResponseEntity.ok(userService.updateUser(id, userRequest));
+  public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @Valid @RequestBody UserAdminRequest userRequest) {
+    return ResponseEntity.ok(adminService.updateUser(id, userRequest));
   }
 
   @GetMapping("/pending")
   @ResponseStatus(HttpStatus.OK)
   public ResponseEntity<List<UserResponse>> getPendingUsers() {
-    return ResponseEntity.ok(userService.getPendingUsers());
+    return ResponseEntity.ok(adminService.getPendingUsers());
   }
 
   @PutMapping("/activate/{id}")
   @ResponseStatus(HttpStatus.OK)
   public ResponseEntity<UserResponse> activateUsers(@PathVariable Long id) {
-    return ResponseEntity.ok(userService.activateUser(id));
+    return ResponseEntity.ok(adminService.activateUser(id));
   }
 
   @PutMapping("/deactivate/{id}")
   @ResponseStatus(HttpStatus.OK)
   public ResponseEntity<UserResponse> deactivateUsers(@PathVariable Long id) {
-    return ResponseEntity.ok(userService.deactivateUser(id));
+    return ResponseEntity.ok(adminService.deactivateUser(id));
   }
 
 }

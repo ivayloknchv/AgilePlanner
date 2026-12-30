@@ -15,7 +15,7 @@ public record UserResponse(
     UserRole role,
     List<ProjectInfo> ledProjects,
     List<ProjectInfo> projects,
-    UserStatus userStatus,
+    UserStatus status,
     LocalDateTime createdAt,
     LocalDateTime modifiedAt) {
 }

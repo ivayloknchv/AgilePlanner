@@ -13,7 +13,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.fmi.agile.planner.dto.login.LoginRequest;
 import com.fmi.agile.planner.dto.login.LoginResponse;
-import com.fmi.agile.planner.dto.user.UserRequest;
+import com.fmi.agile.planner.dto.user.CreateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.exception.InvalidActionException;
 import com.fmi.agile.planner.security.jwt.JwtUtil;
@@ -34,12 +34,12 @@ public class AuthenticationController {
 
   @PostMapping("/register")
   @ResponseStatus(HttpStatus.CREATED)
-  public ResponseEntity<UserResponse> register(@Valid @RequestBody UserRequest userRequest) {
-    if (userRequest.role().equals(UserRole.ADMIN)) {
+  public ResponseEntity<UserResponse> register(@Valid @RequestBody CreateUserRequest createUserRequest) {
+    if (createUserRequest.role().equals(UserRole.ADMIN)) {
       throw new InvalidActionException(Constants.CANNOT_SELF_REGISTER_AS_ADMIN);
     }
 
-    UserResponse userResponse = userService.crateUser(userRequest);
+    UserResponse userResponse = userService.crateUser(createUserRequest);
     return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentContextPath().path("/api/v1/users/{id}").buildAndExpand(userResponse.id()).toUri()).body(userResponse);
   }
 
