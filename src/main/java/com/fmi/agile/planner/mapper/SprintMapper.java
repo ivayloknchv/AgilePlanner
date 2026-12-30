@@ -6,9 +6,11 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 import com.fmi.agile.planner.domain.Sprint;
+import com.fmi.agile.planner.dto.project.ProjectInfo;
 import com.fmi.agile.planner.dto.sprint.SprintRequest;
 import com.fmi.agile.planner.dto.sprint.SprintResponse;
 import com.fmi.agile.planner.dto.task.TaskResponse;
+import com.fmi.agile.planner.dto.user.UserData;
 import com.fmi.agile.planner.repository.SprintSummaryRepository;
 import com.fmi.agile.planner.repository.TaskRepository;
 import com.fmi.agile.planner.util.AuthUtil;
@@ -22,9 +24,7 @@ public class SprintMapper {
   private final AuthUtil authUtil;
   private final IDResolver idResolver;
   private final TaskRepository taskRepository;
-  private final UserMapper userMapper;
   private final TaskMapper taskMapper;
-  private final ProjectMapper projectMapper;
   private final SprintSummaryMapper sprintSummaryMapper;
   private final SprintSummaryRepository sprintSummaryRepository;
 
@@ -51,8 +51,8 @@ public class SprintMapper {
         sprint.getStatus(),
         sprint.getStart(),
         sprint.getEnd(),
-        projectMapper.toProjectInfo(sprint.getProject()),
-        userMapper.toUserData(sprint.getOwner()),
+        new ProjectInfo(sprint.getProject().getId(), sprint.getProject().getName()),
+        new UserData(sprint.getOwner().getId(), sprint.getOwner().getUsername()),
         getSprintTasks(sprint),
         sprint.getCreatedAt(),
         sprint.getModifiedAt(),

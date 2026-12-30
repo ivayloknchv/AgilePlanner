@@ -6,8 +6,10 @@ import org.springframework.stereotype.Component;
 
 import com.fmi.agile.planner.domain.Sprint;
 import com.fmi.agile.planner.domain.Task;
+import com.fmi.agile.planner.dto.project.ProjectInfo;
 import com.fmi.agile.planner.dto.task.TaskRequest;
 import com.fmi.agile.planner.dto.task.TaskResponse;
+import com.fmi.agile.planner.dto.user.UserData;
 import com.fmi.agile.planner.repository.CommentRepository;
 import com.fmi.agile.planner.util.IDResolver;
 import com.fmi.agile.planner.vo.TaskStatus;
@@ -17,8 +19,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class TaskMapper {
   private final IDResolver idResolver;
-  private final UserMapper userMapper;
-  private final ProjectMapper projectMapper;
   private final CommentRepository commentRepository;
   private final CommentMapper commentMapper;
 
@@ -54,10 +54,10 @@ public class TaskMapper {
         task.getType(),
         task.getPriority(),
         task.getDescription(),
-        projectMapper.toProjectInfo(task.getProject()),
+        new ProjectInfo(task.getProject().getId(), task.getProject().getName()),
         Optional.ofNullable(task.getSprints()).map(sprints -> sprints.stream().map(Sprint::getName).toList()).orElse(null),
-        userMapper.toUserData(task.getReporter()),
-        userMapper.toUserData(task.getAssignee()),
+        new UserData(task.getReporter().getId(), task.getReporter().getUsername()),
+        new UserData(task.getAssignee().getId(), task.getAssignee().getUsername()),
         task.getStatus(),
         commentRepository.findCommentsByTask(task).stream().map(commentMapper::toDTO).toList(),
         task.getCreatedAt(),

@@ -1,15 +1,19 @@
 package com.fmi.agile.planner.mapper;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
 import com.fmi.agile.planner.domain.Project;
 import com.fmi.agile.planner.domain.User;
-import com.fmi.agile.planner.dto.project.ProjectInfo;
 import com.fmi.agile.planner.dto.project.ProjectRequest;
 import com.fmi.agile.planner.dto.project.ProjectResponse;
 import com.fmi.agile.planner.dto.task.TaskResponse;
+import com.fmi.agile.planner.dto.user.UserData;
 import com.fmi.agile.planner.repository.TaskRepository;
 import com.fmi.agile.planner.util.IDResolver;
 import com.fmi.agile.planner.vo.ProjectStatus;
@@ -20,12 +24,7 @@ import lombok.RequiredArgsConstructor;
 public class ProjectMapper {
   private final IDResolver idResolver;
   private final TaskRepository taskRepository;
-  private final UserMapper userMapper;
   private final TaskMapper taskMapper;
-
-  public ProjectInfo toProjectInfo(Project project) {
-    return project != null ? new ProjectInfo(project.getId(), project.getName()) : null;
-  }
 
   public Project toEntity(ProjectRequest projectRequest) {
     return Project.builder()
@@ -46,12 +45,36 @@ public class ProjectMapper {
     return project;
   }
 
-  private List<User> toProjectParticipants(List<Long> membersIds) {
-    return membersIds != null ? membersIds.stream().map(idResolver::resolveUser).toList() : null;
+  private Set<User> toProjectParticipants(List<Long> membersIds) {
+    return Optional.ofNullable(membersIds)
+        .map(ids -> ids
+            .stream()
+            .map(idResolver::resolveUser)
+            .collect(Collectors.toSet()))
+        .orElse(new HashSet<>());
   }
 
   public ProjectResponse toDTO(Project project) {
-    return new ProjectResponse(project.getId(), project.getName(), project.getDescription(), project.getStatus(), userMapper.toUserData(project.getLead()), project.getMembers().stream().map(userMapper::toUserData).toList(), getProjectBacklog(project), project.getCreatedAt(), project.getModifiedAt());
+    return new ProjectResponse(
+        project.getId(),
+        project.getName(),
+        project.getDescription(),
+        project.getStatus(),
+        new UserData(project.getLead().getId(), project.getLead().getUsername()),
+        toMembersUserData(project.getMembers()),
+        getProjectBacklog(project), project.getCreatedAt(),
+        project.getModifiedAt());
+  }
+
+  private Set<UserData> toMembersUserData(Set<User> members) {
+    return Optional.ofNullable(members)
+        .map(membersSet ->
+            membersSet
+                .stream()
+                .map(member ->
+                    new UserData(member.getId(), member.getUsername()))
+                .collect(Collectors.toSet()))
+        .orElse(new HashSet<>());
   }
 
   private List<TaskResponse> getProjectBacklog(Project project) {

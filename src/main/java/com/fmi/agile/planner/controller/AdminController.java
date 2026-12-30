@@ -46,13 +46,13 @@ public class AdminController {
     return ResponseEntity.ok(userService.getPendingUsers());
   }
 
-  @PostMapping("/activate/{id}")
+  @PutMapping("/activate/{id}")
   @ResponseStatus(HttpStatus.OK)
   public ResponseEntity<UserResponse> activateUsers(@PathVariable Long id) {
     return ResponseEntity.ok(userService.activateUser(id));
   }
 
-  @PostMapping("/deactivate/{id}")
+  @PutMapping("/deactivate/{id}")
   @ResponseStatus(HttpStatus.OK)
   public ResponseEntity<UserResponse> deactivateUsers(@PathVariable Long id) {
     return ResponseEntity.ok(userService.deactivateUser(id));

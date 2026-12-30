@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 import com.fmi.agile.planner.domain.Comment;
 import com.fmi.agile.planner.dto.comment.CommentRequest;
 import com.fmi.agile.planner.dto.comment.CommentResponse;
+import com.fmi.agile.planner.dto.user.UserData;
 import com.fmi.agile.planner.util.AuthUtil;
 import com.fmi.agile.planner.util.IDResolver;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CommentMapper {
   private final AuthUtil authUtil;
-  private final UserMapper userMapper;
   private final IDResolver idResolver;
 
   public Comment toEntity(Long taskId, CommentRequest commentRequest) {
@@ -30,7 +30,12 @@ public class CommentMapper {
   }
 
   public CommentResponse toDTO(Comment comment) {
-    return new CommentResponse(comment.getTask().getId(), userMapper.toUserData(comment.getUser()), comment.getContent(), comment.getCreatedAt(), comment.getModifiedAt());
+    return new CommentResponse(
+        comment.getTask().getId(),
+        new UserData(comment.getUser().getId(), comment.getUser().getUsername()),
+        comment.getContent(),
+        comment.getCreatedAt(),
+        comment.getModifiedAt());
   }
 
 }

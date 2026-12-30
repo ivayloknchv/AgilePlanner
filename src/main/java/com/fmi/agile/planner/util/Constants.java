@@ -50,7 +50,7 @@ public class Constants {
   public static final String DEFAULT_ADMIN_NAME = "Admin";
   public static final String DEFAULT_ADMIN_USERNAME = "admin";
 
-  public static final String ROLE_PREFIX = "PREFIX_";
+  public static final String ROLE_PREFIX = "ROLE_";
 
   public static final String AUTHORIZATION_HEADER = "Authorization";
   public static final String BEARER_PREFIX = "Bearer ";

@@ -20,7 +20,6 @@ import com.fmi.agile.planner.dto.sprint.StartSprintRequest;
 import com.fmi.agile.planner.dto.task.TaskResponse;
 import com.fmi.agile.planner.service.SprintService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 
 @RestController

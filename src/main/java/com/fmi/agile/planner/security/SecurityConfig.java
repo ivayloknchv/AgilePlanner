@@ -37,7 +37,7 @@ public class SecurityConfig {
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     http.csrf(AbstractHttpConfigurer::disable)
         .authorizeHttpRequests(auth -> auth
-            .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
+            .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register").permitAll()
             .requestMatchers("/api/v1/admin", "/api/v1/admin/**").hasRole(UserRole.ADMIN.name())
             .requestMatchers("/api/v1/comments/", "/api/v1/comments/**").authenticated()
             .requestMatchers(HttpMethod.GET, "/api/v1/projects", "/api/v1/projects/**").authenticated()

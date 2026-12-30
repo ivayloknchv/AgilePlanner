@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.fmi.agile.planner.dto.project.ProjectInfo;
 import com.fmi.agile.planner.vo.UserRole;
+import com.fmi.agile.planner.vo.UserStatus;
 
 public record UserResponse(
     Long id,
@@ -14,6 +15,7 @@ public record UserResponse(
     UserRole role,
     List<ProjectInfo> ledProjects,
     List<ProjectInfo> projects,
+    UserStatus userStatus,
     LocalDateTime createdAt,
     LocalDateTime modifiedAt) {
 }

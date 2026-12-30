@@ -4,7 +4,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import com.fmi.agile.planner.domain.User;
-import com.fmi.agile.planner.dto.user.UserData;
+import com.fmi.agile.planner.dto.project.ProjectInfo;
 import com.fmi.agile.planner.dto.user.UserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.repository.ProjectRepository;
@@ -15,7 +15,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class UserMapper {
   private final ProjectRepository projectRepository;
-  private final ProjectMapper projectMapper;
   private final PasswordEncoder passwordEncoder;
 
   public User toEntity(UserRequest userRegister) {
@@ -27,10 +26,6 @@ public class UserMapper {
         .password(passwordEncoder.encode(userRegister.password()))
         .status(UserStatus.PENDING)
         .build();
-  }
-
-  public UserData toUserData(User user) {
-    return user != null ? new UserData(user.getId(), user.getFirstName(), user.getLastName(), user.getUsername()) : null;
   }
 
   public User updateUserEntity(User user, UserRequest userRequest) {
@@ -48,8 +43,9 @@ public class UserMapper {
         user.getLastName(),
         user.getUsername(),
         user.getRole(),
-        projectRepository.findByLead(user).stream().map(projectMapper::toProjectInfo).toList(),
-        projectRepository.findByMember(user).stream().map(projectMapper::toProjectInfo).toList(),
+        projectRepository.findByLead(user).stream().map(project -> new ProjectInfo(project.getId(), project.getName())).toList(),
+        projectRepository.findByMember(user).stream().map(project -> new ProjectInfo(project.getId(), project.getName())).toList(),
+        user.getStatus(),
         user.getCreatedAt(),
         user.getModifiedAt());
   }
