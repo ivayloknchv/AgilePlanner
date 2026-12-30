@@ -1,6 +1,7 @@
 package com.fmi.agile.planner.domain;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.Set;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -62,7 +63,7 @@ public class Task {
       joinColumns = @JoinColumn(name = "task_id"),
       inverseJoinColumns = @JoinColumn(name = "sprint_id")
   )
-  private Set<Sprint> sprints;
+  private Set<Sprint> sprints = new HashSet<>();
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "reporter_id", nullable = false)
