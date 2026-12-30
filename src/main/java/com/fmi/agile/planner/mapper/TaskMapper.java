@@ -55,7 +55,7 @@ public class TaskMapper {
         task.getPriority(),
         task.getDescription(),
         projectMapper.toProjectInfo(task.getProject()),
-        task.getSprints().stream().map(Sprint::getName).toList(),
+        Optional.ofNullable(task.getSprints()).map(sprints -> sprints.stream().map(Sprint::getName).toList()).orElse(null),
         userMapper.toUserData(task.getReporter()),
         userMapper.toUserData(task.getAssignee()),
         task.getStatus(),

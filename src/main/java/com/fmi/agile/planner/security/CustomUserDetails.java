@@ -8,6 +8,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.fmi.agile.planner.domain.User;
+import com.fmi.agile.planner.util.Constants;
 
 public class CustomUserDetails implements UserDetails {
   private final transient User user;
@@ -18,7 +19,7 @@ public class CustomUserDetails implements UserDetails {
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
-    return Collections.singleton(new SimpleGrantedAuthority("ROLE_" + user.getRole()));
+    return Collections.singleton(new SimpleGrantedAuthority(Constants.ROLE_PREFIX + user.getRole()));
   }
 
   @Override
