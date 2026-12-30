@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.fmi.agile.planner.domain.Project;
 import com.fmi.agile.planner.domain.Sprint;
 import com.fmi.agile.planner.domain.SprintSummary;
 import com.fmi.agile.planner.domain.Task;
@@ -146,8 +147,15 @@ public class SprintServiceImpl implements SprintService {
       throw new InvalidActionException(Constants.CANNOT_EDIT_SPRINT);
     }
 
+    Project associatedProject = sprint.getProject();
     List<Task> tasks = sprintTaskIds.stream().map(taskId -> taskRepository.findById(taskId).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.TASK_NOT_FOUND, taskId)))).toList();
-    tasks.forEach(task -> task.getSprints().add(sprint));
+    for (Task task : tasks) {
+      if (!task.getProject().equals(associatedProject)) {
+        throw new InvalidActionException(String.format(Constants.TASK_NOT_PART_OF_PROJECT, task.getTitle(), associatedProject.getName()));
+      }
+      task.getSprints().add(sprint);
+    }
+
     taskRepository.saveAll(tasks);
     return sprintMapper.toDTO(sprint);
   }

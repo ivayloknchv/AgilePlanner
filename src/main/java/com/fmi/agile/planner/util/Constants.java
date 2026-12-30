@@ -12,6 +12,7 @@ public class Constants {
   public static final String TASK_NOT_FOUND = "Task with Id '%d' cannot be found.";
   public static final String CANNOT_CREATE_USER = "Cannot create users.";
   public static final String CANNOT_EDIT_USER = "Cannot edit the user.";
+  public static final String TASK_NOT_PART_OF_PROJECT = "Task '%s' is not part of project '%s'";
 
   public static final String CANNOT_CREATE_TASK = "User cannot create tasks.";
   public static final String CANNOT_EDIT_TASK = "User cannot edit the task.";
