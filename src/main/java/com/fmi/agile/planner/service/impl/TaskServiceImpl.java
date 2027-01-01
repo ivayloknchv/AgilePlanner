@@ -1,7 +1,7 @@
 package com.fmi.agile.planner.service.impl;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.fmi.agile.planner.domain.Comment;
@@ -114,15 +114,14 @@ public class TaskServiceImpl implements TaskService {
   }
 
   @Override
-  public List<CommentResponse> getTaskComments(Long id) {
+  public Page<CommentResponse> getTaskComments(Long id, Pageable pageable) {
     if (id == null) {
       throw new InvalidArgumentException(Constants.TASK_ID_NULL);
     }
 
     Task task = taskRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.TASK_NOT_FOUND, id)));
-    List<Comment> comments = commentRepository.findCommentsByTask(task);
 
-    return comments.stream().map(commentMapper::toDTO).toList();
+    return commentRepository.findCommentsByTask(task, pageable).map(commentMapper::toDTO);
   }
 
   @Override

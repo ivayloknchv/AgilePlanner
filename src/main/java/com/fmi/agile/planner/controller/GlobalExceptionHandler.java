@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.fmi.agile.planner.dto.ErrorResponse;
+import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.DuplicateEntityException;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
-import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.InvalidActionException;
 import com.fmi.agile.planner.util.Constants;
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,16 +1,16 @@
 package com.fmi.agile.planner.service.impl;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.fmi.agile.planner.domain.User;
 import com.fmi.agile.planner.dto.user.CreateUserRequest;
 import com.fmi.agile.planner.dto.user.UpdateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
+import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.DuplicateEntityException;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
-import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.InvalidArgumentException;
 import com.fmi.agile.planner.mapper.UserMapper;
 import com.fmi.agile.planner.repository.UserRepository;
@@ -27,8 +27,8 @@ public class UserServiceImpl implements UserService {
   private final UserRepository userRepository;
 
   @Override
-  public List<UserResponse> getUsers() {
-    return userRepository.findAll().stream().map(userMapper::toDTO).toList();
+  public Page<UserResponse> getUsers(Pageable pageable) {
+    return userRepository.findAll(pageable).map(userMapper::toDTO);
   }
 
   @Override

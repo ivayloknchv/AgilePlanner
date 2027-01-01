@@ -2,6 +2,9 @@ package com.fmi.agile.planner.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -13,12 +16,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fmi.agile.planner.dto.PaginatedResponse;
 import com.fmi.agile.planner.dto.sprint.SprintRequest;
 import com.fmi.agile.planner.dto.sprint.SprintResponse;
 import com.fmi.agile.planner.dto.sprint.StartSprintRequest;
 import com.fmi.agile.planner.dto.task.TaskResponse;
 import com.fmi.agile.planner.service.SprintService;
+import com.fmi.agile.planner.util.PaginationUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -29,6 +35,8 @@ public class SprintController {
 
   private final SprintService service;
 
+  private final PaginationUtil paginationUtil;
+
   @GetMapping("/{id}")
   @ResponseStatus(HttpStatus.OK)
   public ResponseEntity<SprintResponse> getSprint(@PathVariable Long id) {
@@ -38,7 +46,8 @@ public class SprintController {
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
   public ResponseEntity<SprintResponse> createSprint(@Valid @RequestBody SprintRequest sprintRequest) {
-    return ResponseEntity.status(HttpStatus.CREATED).body(service.createSprint(sprintRequest));
+    SprintResponse sprintResponse = service.createSprint(sprintRequest);
+    return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentRequest().pathSegment("{id}").buildAndExpand(sprintResponse.id()).toUri()).body(sprintResponse);
   }
 
   @PutMapping("/{id}")
@@ -61,8 +70,8 @@ public class SprintController {
 
   @GetMapping("/{id}/tasks")
   @ResponseStatus(HttpStatus.OK)
-  public ResponseEntity<List<TaskResponse>> getTasksBySprint(@PathVariable Long id) {
-    return ResponseEntity.ok(service.getTasksBySprint(id));
+  public ResponseEntity<PaginatedResponse<TaskResponse>> getTasksBySprint(@PathVariable Long id, @PageableDefault(sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
+    return ResponseEntity.ok(paginationUtil.buildPaginatedResponse(service.getTasksBySprint(id, pageable)));
   }
 
   @PutMapping("/{id}/tasks")

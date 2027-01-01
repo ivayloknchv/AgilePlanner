@@ -1,7 +1,8 @@
 package com.fmi.agile.planner.controller;
 
-import java.util.List;
-
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,9 +15,11 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fmi.agile.planner.dto.PaginatedResponse;
 import com.fmi.agile.planner.dto.user.UserAdminRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.service.AdminService;
+import com.fmi.agile.planner.util.PaginationUtil;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -26,6 +29,8 @@ import lombok.RequiredArgsConstructor;
 public class AdminController {
 
   private final AdminService adminService;
+
+  private final PaginationUtil paginationUtil;
 
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
@@ -42,8 +47,8 @@ public class AdminController {
 
   @GetMapping("/pending")
   @ResponseStatus(HttpStatus.OK)
-  public ResponseEntity<List<UserResponse>> getPendingUsers() {
-    return ResponseEntity.ok(adminService.getPendingUsers());
+  public ResponseEntity<PaginatedResponse<UserResponse>> getPendingUsers(@PageableDefault(sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
+    return ResponseEntity.ok(paginationUtil.buildPaginatedResponse(adminService.getPendingUsers(pageable)));
   }
 
   @PutMapping("/activate/{id}")

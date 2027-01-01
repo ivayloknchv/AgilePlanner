@@ -2,6 +2,8 @@ package com.fmi.agile.planner.service.impl;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.fmi.agile.planner.domain.Project;
@@ -12,8 +14,8 @@ import com.fmi.agile.planner.dto.sprint.SprintRequest;
 import com.fmi.agile.planner.dto.sprint.SprintResponse;
 import com.fmi.agile.planner.dto.sprint.StartSprintRequest;
 import com.fmi.agile.planner.dto.task.TaskResponse;
-import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.exception.AccessDeniedException;
+import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.exception.InvalidArgumentException;
 import com.fmi.agile.planner.mapper.SprintMapper;
 import com.fmi.agile.planner.mapper.TaskMapper;
@@ -83,13 +85,13 @@ public class SprintServiceImpl implements SprintService {
   }
 
   @Override
-  public List<TaskResponse> getTasksBySprint(Long sprintId) {
+  public Page<TaskResponse> getTasksBySprint(Long sprintId, Pageable pageable) {
     if (sprintId == null) {
       throw new InvalidArgumentException(Constants.SPRINT_ID_NULL);
     }
 
     Sprint sprint = sprintRepository.findById(sprintId).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.SPRINT_NOT_FOUND, sprintId)));
-    return taskRepository.findTasksBySprint(sprint).stream().map(taskMapper::toDTO).toList();
+    return taskRepository.findTasksBySprint(sprint, pageable).map(taskMapper::toDTO);
   }
 
   @Override

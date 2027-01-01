@@ -1,6 +1,7 @@
 package com.fmi.agile.planner.service;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import com.fmi.agile.planner.dto.project.ProjectRequest;
 import com.fmi.agile.planner.dto.project.ProjectResponse;
@@ -10,11 +11,11 @@ import com.fmi.agile.planner.dto.task.TaskResponse;
 import com.fmi.agile.planner.vo.ProjectStatus;
 
 public interface ProjectService {
-  List<ProjectResponse> getProjects();
+  Page<ProjectResponse> getProjects(Pageable pageable);
 
   ProjectResponse getProject(Long id);
 
-  List<TaskResponse> getTasksByProjectId(Long id);
+  Page<TaskResponse> getTasksByProjectId(Long id, Pageable pageable);
 
   ProjectResponse createProject(ProjectRequest projectRequest);
 
@@ -22,7 +23,7 @@ public interface ProjectService {
 
   ProjectResponse updateProjectStatus(Long id, ProjectStatus projectStatus);
 
-  List<SprintResponse> getActiveSprints(Long id);
+  Page<SprintResponse> getActiveSprints(Long id, Pageable pageable);
 
-  List<SprintSummaryResponse> getSprintsSummary(Long id);
+  Page<SprintSummaryResponse> getSprintsSummary(Long id, Pageable pageable);
 }

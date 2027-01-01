@@ -11,10 +11,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
+import com.fmi.agile.planner.config.security.CustomUserDetails;
 import com.fmi.agile.planner.domain.User;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.repository.UserRepository;
-import com.fmi.agile.planner.config.security.CustomUserDetails;
 import com.fmi.agile.planner.util.Constants;
 import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.FilterChain;

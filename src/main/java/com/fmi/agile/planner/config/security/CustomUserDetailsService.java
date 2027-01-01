@@ -7,8 +7,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.fmi.agile.planner.domain.User;
-import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.exception.AccessDeniedException;
+import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.repository.UserRepository;
 import com.fmi.agile.planner.util.Constants;
 import com.fmi.agile.planner.vo.UserStatus;

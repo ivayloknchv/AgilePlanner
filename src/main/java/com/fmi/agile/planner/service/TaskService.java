@@ -1,6 +1,7 @@
 package com.fmi.agile.planner.service;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import com.fmi.agile.planner.dto.comment.CommentRequest;
 import com.fmi.agile.planner.dto.comment.CommentResponse;
@@ -19,7 +20,7 @@ public interface TaskService {
 
   void deleteTask(Long id);
 
-  List<CommentResponse> getTaskComments(Long id);
+  Page<CommentResponse> getTaskComments(Long id, Pageable pageable);
 
   CommentResponse addCommentToTask(Long id, CommentRequest commentRequest);
 }

@@ -1,7 +1,7 @@
 package com.fmi.agile.planner.service.impl;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.fmi.agile.planner.domain.Project;
@@ -48,8 +48,8 @@ public class ProjectServiceImpl implements ProjectService {
   private final SprintSummaryMapper sprintSummaryMapper;
 
   @Override
-  public List<ProjectResponse> getProjects() {
-    return projectRepository.findAll().stream().map(projectMapper::toDTO).toList();
+  public Page<ProjectResponse> getProjects(Pageable pageable) {
+    return projectRepository.findAll(pageable).map(projectMapper::toDTO);
   }
 
   @Override
@@ -63,13 +63,13 @@ public class ProjectServiceImpl implements ProjectService {
   }
 
   @Override
-  public List<TaskResponse> getTasksByProjectId(Long id) {
+  public Page<TaskResponse> getTasksByProjectId(Long id, Pageable pageable) {
     if (id == null) {
       throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
     }
 
     Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
-    return taskRepository.findTasksByProject(project).stream().map(taskMapper::toDTO).toList();
+    return taskRepository.findTasksByProject(project, pageable).map(taskMapper::toDTO);
   }
 
   @Override
@@ -137,21 +137,21 @@ public class ProjectServiceImpl implements ProjectService {
   }
 
   @Override
-  public List<SprintResponse> getActiveSprints(Long id) {
+  public Page<SprintResponse> getActiveSprints(Long id, Pageable pageable) {
     if (id == null) {
       throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
     }
 
     Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
-    return sprintRepository.getSprintsByProjectAndStatus(project, SprintStatus.ACTIVE).stream().map(sprintMapper::toDTO).toList();
+    return sprintRepository.getSprintsByProjectAndStatus(project, SprintStatus.ACTIVE, pageable).map(sprintMapper::toDTO);
   }
 
   @Override
-  public List<SprintSummaryResponse> getSprintsSummary(Long id) {
+  public Page<SprintSummaryResponse> getSprintsSummary(Long id, Pageable pageable) {
     if (id == null) {
       throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
     }
     Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
-    return sprintSummaryRepository.findByProject(project).stream().map(sprintSummaryMapper::toDTO).toList();
+    return sprintSummaryRepository.findByProject(project, pageable).map(sprintSummaryMapper::toDTO);
   }
 }

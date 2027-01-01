@@ -10,6 +10,8 @@ public class SprintSummaryMapper {
 
   public SprintSummaryResponse toDTO(SprintSummary sprintSummary) {
     return new SprintSummaryResponse(
+        sprintSummary.getId(),
+        sprintSummary.getSprint().getId(),
         sprintSummary.getSprint().getName(),
         sprintSummary.getProject().getName(),
         sprintSummary.getFinishedTasks(),

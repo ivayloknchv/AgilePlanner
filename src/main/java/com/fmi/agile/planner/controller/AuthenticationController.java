@@ -11,12 +11,12 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import com.fmi.agile.planner.config.jwt.JwtUtil;
 import com.fmi.agile.planner.dto.login.LoginRequest;
 import com.fmi.agile.planner.dto.login.LoginResponse;
 import com.fmi.agile.planner.dto.user.CreateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.exception.AccessDeniedException;
-import com.fmi.agile.planner.config.jwt.JwtUtil;
 import com.fmi.agile.planner.service.UserService;
 import com.fmi.agile.planner.util.Constants;
 import com.fmi.agile.planner.vo.UserRole;

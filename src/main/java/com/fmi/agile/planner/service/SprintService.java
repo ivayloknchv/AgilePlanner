@@ -2,6 +2,9 @@ package com.fmi.agile.planner.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import com.fmi.agile.planner.dto.sprint.SprintRequest;
 import com.fmi.agile.planner.dto.sprint.SprintResponse;
 import com.fmi.agile.planner.dto.sprint.StartSprintRequest;
@@ -15,7 +18,7 @@ public interface SprintService {
 
   SprintResponse updateSprint(Long id, SprintRequest sprintRequest);
 
-  List<TaskResponse> getTasksBySprint(Long sprintId);
+  Page<TaskResponse> getTasksBySprint(Long sprintId, Pageable pageable);
 
   SprintResponse startSprint(Long id, StartSprintRequest startSprintRequest);
 
