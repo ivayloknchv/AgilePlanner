@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import com.fmi.agile.planner.dto.ErrorResponse;
 import com.fmi.agile.planner.exception.DuplicateEntityException;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
+import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.InvalidActionException;
 import com.fmi.agile.planner.util.Constants;
 import jakarta.servlet.http.HttpServletRequest;
@@ -41,9 +42,9 @@ public class GlobalExceptionHandler {
     return new ErrorResponse(HttpStatus.BAD_REQUEST.value(), Constants.MISSING_OR_MALFORMED_REQUEST_BODY, request.getRequestURI());
   }
 
-  @ExceptionHandler(value = { InvalidActionException.class })
+  @ExceptionHandler(value = { AccessDeniedException.class })
   @ResponseStatus(HttpStatus.FORBIDDEN)
-  public @ResponseBody ErrorResponse handleException(InvalidActionException exception, HttpServletRequest request) {
+  public @ResponseBody ErrorResponse handleException(AccessDeniedException exception, HttpServletRequest request) {
     return new ErrorResponse(HttpStatus.FORBIDDEN.value(), exception.getMessage(), request.getRequestURI());
   }
 
@@ -63,6 +64,12 @@ public class GlobalExceptionHandler {
   @ResponseStatus(HttpStatus.UNAUTHORIZED)
   public @ResponseBody ErrorResponse handleException(BadCredentialsException exception, HttpServletRequest request) {
     return new ErrorResponse(HttpStatus.UNAUTHORIZED.value(), exception.getMessage(), request.getRequestURI());
+  }
+
+  @ExceptionHandler(value = { InvalidActionException.class })
+  @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
+  public @ResponseBody ErrorResponse handleException(InvalidActionException exception, HttpServletRequest request) {
+    return new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), exception.getMessage(), request.getRequestURI());
   }
 
   @ExceptionHandler(value = { Exception.class })

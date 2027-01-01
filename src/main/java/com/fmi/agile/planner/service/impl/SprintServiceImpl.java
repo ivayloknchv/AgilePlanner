@@ -13,7 +13,7 @@ import com.fmi.agile.planner.dto.sprint.SprintResponse;
 import com.fmi.agile.planner.dto.sprint.StartSprintRequest;
 import com.fmi.agile.planner.dto.task.TaskResponse;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
-import com.fmi.agile.planner.exception.InvalidActionException;
+import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.InvalidArgumentException;
 import com.fmi.agile.planner.mapper.SprintMapper;
 import com.fmi.agile.planner.mapper.TaskMapper;
@@ -57,7 +57,7 @@ public class SprintServiceImpl implements SprintService {
 
     Sprint sprint = sprintMapper.toEntity(sprintRequest);
     if (!authUtil.canModifySprint(sprint)) {
-      throw new InvalidActionException(Constants.CANNOT_CREATE_SPRINT);
+      throw new AccessDeniedException(Constants.CANNOT_CREATE_SPRINT);
     }
 
     sprintRepository.save(sprint);
@@ -74,7 +74,7 @@ public class SprintServiceImpl implements SprintService {
 
     Sprint sprint = sprintRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.SPRINT_NOT_FOUND, id)));
     if (!authUtil.canModifySprint(sprint)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_SPRINT);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_SPRINT);
     }
 
     sprint = sprintMapper.updateSprintEntity(sprint, sprintRequest);
@@ -102,7 +102,7 @@ public class SprintServiceImpl implements SprintService {
 
     Sprint sprint = sprintRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.SPRINT_NOT_FOUND, id)));
     if (!authUtil.canModifySprint(sprint)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_SPRINT);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_SPRINT);
     }
 
     sprint.setStart(startSprintRequest.start());
@@ -121,7 +121,7 @@ public class SprintServiceImpl implements SprintService {
 
     Sprint sprint = sprintRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.SPRINT_NOT_FOUND, id)));
     if (!authUtil.canModifySprint(sprint)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_SPRINT);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_SPRINT);
     }
 
     sprint.setStatus(SprintStatus.COMPLETED);
@@ -144,14 +144,14 @@ public class SprintServiceImpl implements SprintService {
 
     Sprint sprint = sprintRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.SPRINT_NOT_FOUND, id)));
     if (!authUtil.canAddAndRemoveTasksFromSprint(sprint)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_SPRINT);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_SPRINT);
     }
 
     Project associatedProject = sprint.getProject();
     List<Task> tasks = sprintTaskIds.stream().map(taskId -> taskRepository.findById(taskId).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.TASK_NOT_FOUND, taskId)))).toList();
     for (Task task : tasks) {
       if (!task.getProject().equals(associatedProject)) {
-        throw new InvalidActionException(String.format(Constants.TASK_NOT_PART_OF_PROJECT, task.getTitle(), associatedProject.getName()));
+        throw new AccessDeniedException(String.format(Constants.TASK_NOT_PART_OF_PROJECT, task.getTitle(), associatedProject.getName()));
       }
       task.getSprints().add(sprint);
     }
@@ -171,7 +171,7 @@ public class SprintServiceImpl implements SprintService {
 
     Sprint sprint = sprintRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.SPRINT_NOT_FOUND, id)));
     if (!authUtil.canAddAndRemoveTasksFromSprint(sprint)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_SPRINT);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_SPRINT);
     }
 
     List<Task> tasks = sprintTaskIds.stream().map(taskId -> taskRepository.findById(taskId).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.TASK_NOT_FOUND, taskId)))).toList();

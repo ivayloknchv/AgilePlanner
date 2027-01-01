@@ -11,6 +11,7 @@ import com.fmi.agile.planner.dto.project.ProjectResponse;
 import com.fmi.agile.planner.dto.sprint.SprintResponse;
 import com.fmi.agile.planner.dto.sprint.summary.SprintSummaryResponse;
 import com.fmi.agile.planner.dto.task.TaskResponse;
+import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.DuplicateEntityException;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.exception.InvalidActionException;
@@ -76,7 +77,7 @@ public class ProjectServiceImpl implements ProjectService {
     if (projectRequest == null) {
       throw new InvalidArgumentException(Constants.PROJECT_REQUEST_NULL);
     } else if (!authUtil.canCreateProject()) {
-      throw new InvalidActionException(Constants.CANNOT_CREATE_PROJECT);
+      throw new AccessDeniedException(Constants.CANNOT_CREATE_PROJECT);
     } else if (projectRepository.existsByName(projectRequest.name())) {
       throw new DuplicateEntityException(String.format(Constants.PROJECT_ALREADY_EXISTS, projectRequest.name()));
     }
@@ -98,7 +99,7 @@ public class ProjectServiceImpl implements ProjectService {
 
     Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
     if (!authUtil.canEditProject(project)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_PROJECT);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_PROJECT);
     } else if (!project.getName().equals(projectRequest.name()) && projectRepository.existsByName(projectRequest.name())) {
       throw new DuplicateEntityException(String.format(Constants.PROJECT_ALREADY_EXISTS, projectRequest.name()));
     }
@@ -113,7 +114,7 @@ public class ProjectServiceImpl implements ProjectService {
     if (project.getLead().getRole() == UserRole.DEVELOPER) {
       throw new InvalidActionException(Constants.PROJECT_LEAD_CANNOT_BE_DEVELOPER);
     } else if (project.getMembers().stream().map(User::getStatus).anyMatch(status -> status != UserStatus.ACTIVE)) {
-      throw new InvalidActionException(Constants.PROJECT_MEMBERS_CANNOT_BE_INACTIVE);
+      throw new InvalidActionException(Constants.PROJECT_MEMBERS_INACTIVE);
     }
   }
 
@@ -127,7 +128,7 @@ public class ProjectServiceImpl implements ProjectService {
 
     Project project = projectRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.PROJECT_NOT_FOUND, id)));
     if (!authUtil.canEditProject(project)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_PROJECT);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_PROJECT);
     }
 
     project.setStatus(projectStatus);

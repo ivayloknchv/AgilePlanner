@@ -10,7 +10,7 @@ import com.fmi.agile.planner.dto.user.UpdateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.exception.DuplicateEntityException;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
-import com.fmi.agile.planner.exception.InvalidActionException;
+import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.InvalidArgumentException;
 import com.fmi.agile.planner.mapper.UserMapper;
 import com.fmi.agile.planner.repository.UserRepository;
@@ -55,7 +55,7 @@ public class UserServiceImpl implements UserService {
     if (userRequest == null) {
       throw new InvalidArgumentException(Constants.USER_REQUEST_NULL);
     } else if (!authUtil.canCreateUser()) {
-      throw new InvalidActionException(Constants.CANNOT_CREATE_USER);
+      throw new AccessDeniedException(Constants.CANNOT_CREATE_USER);
     } else if (userRepository.existsByUsername(userRequest.username())) {
       throw new DuplicateEntityException(String.format(Constants.USER_ALREADY_EXISTS, userRequest.username()));
     }
@@ -75,7 +75,7 @@ public class UserServiceImpl implements UserService {
 
     User user = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.USER_NOT_FOUND, id)));
     if (!authUtil.canEditUser(user)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_USER);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_USER);
     } else if (!user.getUsername().equals(userRequest.username()) && userRepository.existsByUsername(userRequest.username())) {
       throw new DuplicateEntityException(String.format(Constants.USER_ALREADY_EXISTS, userRequest.username()));
     }

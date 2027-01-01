@@ -10,6 +10,7 @@ import com.fmi.agile.planner.dto.comment.CommentRequest;
 import com.fmi.agile.planner.dto.comment.CommentResponse;
 import com.fmi.agile.planner.dto.task.TaskRequest;
 import com.fmi.agile.planner.dto.task.TaskResponse;
+import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.exception.InvalidActionException;
 import com.fmi.agile.planner.exception.InvalidArgumentException;
@@ -21,6 +22,7 @@ import com.fmi.agile.planner.service.TaskService;
 import com.fmi.agile.planner.util.AuthUtil;
 import com.fmi.agile.planner.util.Constants;
 import com.fmi.agile.planner.vo.TaskStatus;
+import com.fmi.agile.planner.vo.UserStatus;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -50,7 +52,11 @@ public class TaskServiceImpl implements TaskService {
 
     Task task = taskMapper.toEntity(taskRequest);
     if (!authUtil.canUpdateTask(task)) {
-      throw new InvalidActionException(Constants.CANNOT_CREATE_TASK);
+      throw new AccessDeniedException(Constants.CANNOT_CREATE_TASK);
+    } else if (task.getAssignee() != null && task.getAssignee().getStatus() != UserStatus.ACTIVE) {
+      throw new InvalidActionException(Constants.TASK_ASSIGNEE_INACTIVE);
+    } else if (task.getReporter().getStatus() != UserStatus.ACTIVE) {
+      throw new InvalidActionException(Constants.TASK_REPOSTER_INACTIVE);
     }
 
     taskRepository.save(task);
@@ -68,7 +74,7 @@ public class TaskServiceImpl implements TaskService {
     Task task = taskRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.TASK_NOT_FOUND, id)));
     task = taskMapper.updateTaskEntity(task, taskRequest);
     if (!authUtil.canUpdateTask(task)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_TASK);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_TASK);
     }
 
     taskRepository.save(task);
@@ -85,7 +91,7 @@ public class TaskServiceImpl implements TaskService {
 
     Task task = taskRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.TASK_NOT_FOUND, id)));
     if (!authUtil.canUpdateTask(task)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_TASK);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_TASK);
     }
 
     task.setStatus(taskStatus);
@@ -101,7 +107,7 @@ public class TaskServiceImpl implements TaskService {
 
     Task task = taskRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.TASK_NOT_FOUND, id)));
     if (!authUtil.canDeleteTask(task)) {
-      throw new InvalidActionException(Constants.CANNOT_DELETE_TASK);
+      throw new AccessDeniedException(Constants.CANNOT_DELETE_TASK);
     }
 
     taskRepository.deleteById(id);
@@ -131,7 +137,7 @@ public class TaskServiceImpl implements TaskService {
 
     Comment comment = commentMapper.toEntity(id, commentRequest);
     if (!authUtil.canCreateComment(comment)) {
-      throw new InvalidActionException(Constants.CANNOT_CREATE_COMMENT);
+      throw new AccessDeniedException(Constants.CANNOT_CREATE_COMMENT);
     }
 
     commentRepository.save(comment);

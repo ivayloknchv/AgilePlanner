@@ -6,7 +6,7 @@ import com.fmi.agile.planner.domain.Comment;
 import com.fmi.agile.planner.dto.comment.CommentRequest;
 import com.fmi.agile.planner.dto.comment.CommentResponse;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
-import com.fmi.agile.planner.exception.InvalidActionException;
+import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.InvalidArgumentException;
 import com.fmi.agile.planner.mapper.CommentMapper;
 import com.fmi.agile.planner.repository.CommentRepository;
@@ -32,7 +32,7 @@ public class CommentServiceImpl implements CommentService {
 
     Comment comment = commentRepository.findById(commentId).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.COMMENT_NOT_FOUND, commentId)));
     if (!authUtil.canEditComment(comment)) {
-      throw new InvalidActionException(Constants.CANNOT_EDIT_COMMENT);
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_COMMENT);
     }
 
     comment = commentRepository.save(commentMapper.updateCommentEntity(comment, commentRequest));
@@ -47,7 +47,7 @@ public class CommentServiceImpl implements CommentService {
 
     Comment comment = commentRepository.findById(commentId).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.COMMENT_NOT_FOUND, commentId)));
     if (!authUtil.canDeleteComment(comment)) {
-      throw new InvalidActionException(Constants.CANNOT_DELETE_COMMENT);
+      throw new AccessDeniedException(Constants.CANNOT_DELETE_COMMENT);
     }
 
     commentRepository.deleteById(commentId);

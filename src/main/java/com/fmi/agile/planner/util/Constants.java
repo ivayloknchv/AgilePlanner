@@ -13,6 +13,8 @@ public class Constants {
   public static final String CANNOT_CREATE_USER = "Cannot create users.";
   public static final String CANNOT_EDIT_USER = "Cannot edit the user.";
   public static final String TASK_NOT_PART_OF_PROJECT = "Task '%s' is not part of project '%s'";
+  public static final String TASK_ASSIGNEE_INACTIVE = "Task assignee cannot be a user with 'PENDING' or 'DEACTIVATED' status.";
+  public static final String TASK_REPOSTER_INACTIVE = "Task reporter cannot be a user with 'PENDING' or 'DEACTIVATED' status.";
 
   public static final String CANNOT_CREATE_TASK = "User cannot create tasks.";
   public static final String CANNOT_EDIT_TASK = "User cannot edit the task.";
@@ -33,7 +35,7 @@ public class Constants {
   public static final String CANNOT_CREATE_PROJECT = "User cannot create projects.";
   public static final String CANNOT_EDIT_PROJECT = "User cannot edit the project.";
   public static final String PROJECT_LEAD_CANNOT_BE_DEVELOPER = "Project lead cannot be a user with 'DEVELOPER' role.";
-  public static final String PROJECT_MEMBERS_CANNOT_BE_INACTIVE = "Project members cannot be a user with 'PENDING' or 'DEACTIVATED' status.";
+  public static final String PROJECT_MEMBERS_INACTIVE = "Project members cannot be a user with 'PENDING' or 'DEACTIVATED' status.";
 
   public static final String USER_ID_NULL = "User Id cannot be null";
   public static final String USERNAME_NULL_OR_BLANK = "Username cannot be null or blank";

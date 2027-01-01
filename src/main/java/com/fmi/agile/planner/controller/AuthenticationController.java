@@ -15,7 +15,7 @@ import com.fmi.agile.planner.dto.login.LoginRequest;
 import com.fmi.agile.planner.dto.login.LoginResponse;
 import com.fmi.agile.planner.dto.user.CreateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
-import com.fmi.agile.planner.exception.InvalidActionException;
+import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.config.jwt.JwtUtil;
 import com.fmi.agile.planner.service.UserService;
 import com.fmi.agile.planner.util.Constants;
@@ -36,7 +36,7 @@ public class AuthenticationController {
   @ResponseStatus(HttpStatus.CREATED)
   public ResponseEntity<UserResponse> register(@Valid @RequestBody CreateUserRequest createUserRequest) {
     if (createUserRequest.role().equals(UserRole.ADMIN)) {
-      throw new InvalidActionException(Constants.CANNOT_SELF_REGISTER_AS_ADMIN);
+      throw new AccessDeniedException(Constants.CANNOT_SELF_REGISTER_AS_ADMIN);
     }
 
     UserResponse userResponse = userService.crateUser(createUserRequest);
