@@ -100,7 +100,7 @@ public class TaskServiceImpl implements TaskService {
     }
 
     Task task = taskRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.TASK_NOT_FOUND, id)));
-    if (!authUtil.canUpdateTask(task)) {
+    if (!authUtil.canDeleteTask(task)) {
       throw new InvalidActionException(Constants.CANNOT_DELETE_TASK);
     }
 

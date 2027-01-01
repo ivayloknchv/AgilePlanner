@@ -31,6 +31,7 @@ public class CommentMapper {
 
   public CommentResponse toDTO(Comment comment) {
     return new CommentResponse(
+        comment.getId(),
         comment.getTask().getId(),
         new UserData(comment.getUser().getId(), comment.getUser().getUsername()),
         comment.getContent(),

@@ -57,7 +57,7 @@ public class TaskMapper {
         new ProjectInfo(task.getProject().getId(), task.getProject().getName()),
         Optional.ofNullable(task.getSprints()).map(sprints -> sprints.stream().map(Sprint::getName).toList()).orElse(null),
         new UserData(task.getReporter().getId(), task.getReporter().getUsername()),
-        new UserData(task.getAssignee().getId(), task.getAssignee().getUsername()),
+        Optional.ofNullable(task.getAssignee()).map(assignee -> new UserData(assignee.getId(), assignee.getUsername())).orElse(null),
         task.getStatus(),
         commentRepository.findCommentsByTask(task).stream().map(commentMapper::toDTO).toList(),
         task.getCreatedAt(),

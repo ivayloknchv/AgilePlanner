@@ -32,6 +32,8 @@ public class Constants {
   public static final String PROJECT_REQUEST_NULL = "Project request cannot be null.";
   public static final String CANNOT_CREATE_PROJECT = "User cannot create projects.";
   public static final String CANNOT_EDIT_PROJECT = "User cannot edit the project.";
+  public static final String PROJECT_LEAD_CANNOT_BE_DEVELOPER = "Project lead cannot be a user with 'DEVELOPER' role.";
+  public static final String PROJECT_MEMBERS_CANNOT_BE_INACTIVE = "Project members cannot be a user with 'PENDING' or 'DEACTIVATED' status.";
 
   public static final String USER_ID_NULL = "User Id cannot be null";
   public static final String USERNAME_NULL_OR_BLANK = "Username cannot be null or blank";
@@ -58,6 +60,8 @@ public class Constants {
   public static final String UNABLE_TO_GET_JWT_TOKEN = "Unable to get JWT token.";
   public static final String EXPIRED_JWT_TOKEN = "JWT token has expired.";
   public static final String WRONG_AUTHENTICATION_TYPE = "Authentication type must be 'Bearer '.";
+
+  public static final String MISSING_OR_MALFORMED_REQUEST_BODY = "Missing or malformed request body.";
 
   private Constants() {
   }

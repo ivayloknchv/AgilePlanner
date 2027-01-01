@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.fmi.agile.planner.domain.Project;
+import com.fmi.agile.planner.domain.User;
 import com.fmi.agile.planner.dto.project.ProjectRequest;
 import com.fmi.agile.planner.dto.project.ProjectResponse;
 import com.fmi.agile.planner.dto.sprint.SprintResponse;
@@ -27,6 +28,9 @@ import com.fmi.agile.planner.util.AuthUtil;
 import com.fmi.agile.planner.util.Constants;
 import com.fmi.agile.planner.vo.ProjectStatus;
 import com.fmi.agile.planner.vo.SprintStatus;
+import com.fmi.agile.planner.vo.UserRole;
+import com.fmi.agile.planner.vo.UserStatus;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -78,11 +82,13 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     Project project = projectMapper.toEntity(projectRequest);
-    projectRepository.save(project);
-    return projectMapper.toDTO(project);
+    validateProjectParticipants(project);
+
+    return projectMapper.toDTO(projectRepository.save(project));
   }
 
   @Override
+  @Transactional
   public ProjectResponse updateProject(Long id, ProjectRequest projectRequest) {
     if (id == null) {
       throw new InvalidArgumentException(Constants.PROJECT_ID_NULL);
@@ -97,8 +103,18 @@ public class ProjectServiceImpl implements ProjectService {
       throw new DuplicateEntityException(String.format(Constants.PROJECT_ALREADY_EXISTS, projectRequest.name()));
     }
 
-    project = projectRepository.save(projectMapper.updateProjectEntity(project, projectRequest));
-    return projectMapper.toDTO(project);
+    project = projectMapper.updateProjectEntity(project, projectRequest);
+    validateProjectParticipants(project);
+
+    return projectMapper.toDTO(projectRepository.save(project));
+  }
+
+  private void validateProjectParticipants(Project project) {
+    if (project.getLead().getRole() == UserRole.DEVELOPER) {
+      throw new InvalidActionException(Constants.PROJECT_LEAD_CANNOT_BE_DEVELOPER);
+    } else if (project.getMembers().stream().map(User::getStatus).anyMatch(status -> status != UserStatus.ACTIVE)) {
+      throw new InvalidActionException(Constants.PROJECT_MEMBERS_CANNOT_BE_INACTIVE);
+    }
   }
 
   @Override

@@ -69,7 +69,7 @@ public class AuthUtil {
       return true;
     }
 
-    return (loggedUser.getRole() == UserRole.PROJECT_MANAGER && (project.getLead().equals(loggedUser) || project.getMembers().contains(loggedUser)));
+    return (loggedUser.getRole() == UserRole.PROJECT_MANAGER && project.getMembers().contains(loggedUser));
   }
 
   public boolean canModifySprint(Sprint sprint) {
@@ -92,8 +92,7 @@ public class AuthUtil {
       return true;
     }
 
-    Project project = sprint.getProject();
-    return project.getLead().equals(loggedUser) || project.getMembers().contains(loggedUser);
+    return sprint.getProject().getMembers().contains(loggedUser);
   }
 
   public boolean canUpdateTask(Task task) {
@@ -104,8 +103,18 @@ public class AuthUtil {
       return true;
     }
 
-    Project project = task.getProject();
-    return project.getLead().equals(loggedUser) || project.getMembers().contains(loggedUser);
+    return task.getProject().getMembers().contains(loggedUser);
+  }
+
+  public boolean canDeleteTask(Task task) {
+    User loggedUser = getLoggedUser();
+    if (loggedUser == null || loggedUser.getStatus() != UserStatus.ACTIVE) {
+      return false;
+    } else if (loggedUser.getRole() == UserRole.ADMIN) {
+      return true;
+    }
+
+    return loggedUser.getRole() == UserRole.PROJECT_MANAGER && task.getProject().getMembers().contains(loggedUser);
   }
 
   public boolean canCreateComment(Comment comment) {
@@ -116,8 +125,7 @@ public class AuthUtil {
       return true;
     }
 
-    Project project = comment.getTask().getProject();
-    return project.getLead().equals(loggedUser) || project.getMembers().contains(loggedUser);
+    return comment.getTask().getProject().getMembers().contains(loggedUser);
   }
 
   public boolean canEditComment(Comment comment) {
@@ -126,8 +134,7 @@ public class AuthUtil {
       return false;
     }
 
-    Project project = comment.getTask().getProject();
-    return comment.getUser().equals(loggedUser) && (project.getLead().equals(loggedUser) || project.getMembers().contains(loggedUser));
+    return comment.getUser().equals(loggedUser) && comment.getTask().getProject().getMembers().contains(loggedUser);
   }
 
   public boolean canDeleteComment(Comment comment) {
@@ -138,8 +145,7 @@ public class AuthUtil {
       return true;
     }
 
-    Project project = comment.getTask().getProject();
-    return comment.getUser().equals(loggedUser) && (project.getLead().equals(loggedUser) || project.getMembers().contains(loggedUser));
+    return comment.getUser().equals(loggedUser) && comment.getTask().getProject().getMembers().contains(loggedUser);
   }
 }
 

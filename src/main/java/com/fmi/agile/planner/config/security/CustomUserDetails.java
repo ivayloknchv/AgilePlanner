@@ -1,4 +1,4 @@
-package com.fmi.agile.planner.security;
+package com.fmi.agile.planner.config.security;
 
 import java.util.Collection;
 import java.util.Collections;

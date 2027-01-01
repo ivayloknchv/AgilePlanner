@@ -1,4 +1,4 @@
-package com.fmi.agile.planner.security.jwt;
+package com.fmi.agile.planner.config.jwt;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -14,7 +14,7 @@ import org.springframework.web.servlet.HandlerExceptionResolver;
 import com.fmi.agile.planner.domain.User;
 import com.fmi.agile.planner.exception.EntityNotFoundException;
 import com.fmi.agile.planner.repository.UserRepository;
-import com.fmi.agile.planner.security.CustomUserDetails;
+import com.fmi.agile.planner.config.security.CustomUserDetails;
 import com.fmi.agile.planner.util.Constants;
 import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.FilterChain;

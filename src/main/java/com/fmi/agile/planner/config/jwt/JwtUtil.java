@@ -1,4 +1,4 @@
-package com.fmi.agile.planner.security.jwt;
+package com.fmi.agile.planner.config.jwt;
 
 import java.security.Key;
 import java.util.Date;

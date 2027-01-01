@@ -16,7 +16,7 @@ import com.fmi.agile.planner.dto.login.LoginResponse;
 import com.fmi.agile.planner.dto.user.CreateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.exception.InvalidActionException;
-import com.fmi.agile.planner.security.jwt.JwtUtil;
+import com.fmi.agile.planner.config.jwt.JwtUtil;
 import com.fmi.agile.planner.service.UserService;
 import com.fmi.agile.planner.util.Constants;
 import com.fmi.agile.planner.vo.UserRole;

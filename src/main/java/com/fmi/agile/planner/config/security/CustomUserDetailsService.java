@@ -1,4 +1,4 @@
-package com.fmi.agile.planner.security;
+package com.fmi.agile.planner.config.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;

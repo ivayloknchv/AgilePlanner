@@ -1,10 +1,12 @@
 package com.fmi.agile.planner.mapper;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Component;
 
@@ -32,7 +34,7 @@ public class ProjectMapper {
         .description(projectRequest.description())
         .status(ProjectStatus.TO_DO)
         .lead(idResolver.resolveUser(projectRequest.leadId()))
-        .members(toProjectParticipants(projectRequest.membersIds()))
+        .members(toProjectParticipants(projectRequest.leadId(), projectRequest.membersIds()))
         .build();
   }
 
@@ -40,18 +42,16 @@ public class ProjectMapper {
     project.setName(projectRequest.name());
     project.setDescription(projectRequest.description());
     project.setLead(idResolver.resolveUser(projectRequest.leadId()));
-    project.setMembers(toProjectParticipants(projectRequest.membersIds()));
+    project.setMembers(toProjectParticipants(projectRequest.leadId(), projectRequest.membersIds()));
 
     return project;
   }
 
-  private Set<User> toProjectParticipants(List<Long> membersIds) {
-    return Optional.ofNullable(membersIds)
-        .map(ids -> ids
-            .stream()
-            .map(idResolver::resolveUser)
-            .collect(Collectors.toSet()))
-        .orElse(new HashSet<>());
+  private Set<User> toProjectParticipants(Long leadId, List<Long> membersIds) {
+    Stream<Long> membersIdsStream = Optional.ofNullable(membersIds).stream().flatMap(Collection::stream);
+    return Stream.concat(Stream.of(leadId), membersIdsStream)
+        .map(idResolver::resolveUser)
+        .collect(Collectors.toSet());
   }
 
   public ProjectResponse toDTO(Project project) {

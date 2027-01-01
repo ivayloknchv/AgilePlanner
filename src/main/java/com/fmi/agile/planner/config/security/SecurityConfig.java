@@ -1,4 +1,4 @@
-package com.fmi.agile.planner.security;
+package com.fmi.agile.planner.config.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,8 +17,8 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.security.web.firewall.HttpFirewall;
 import org.springframework.security.web.firewall.StrictHttpFirewall;
 
-import com.fmi.agile.planner.security.jwt.JwtAuthenticationEntryPoint;
-import com.fmi.agile.planner.security.jwt.JwtRequestFilter;
+import com.fmi.agile.planner.config.jwt.JwtAuthenticationEntryPoint;
+import com.fmi.agile.planner.config.jwt.JwtRequestFilter;
 import com.fmi.agile.planner.vo.UserRole;
 import lombok.RequiredArgsConstructor;
 
@@ -44,11 +44,12 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.POST, "/api/v1/projects", "/api/v1/projects/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
             .requestMatchers(HttpMethod.PUT, "/api/v1/projects", "/api/v1/projects/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
             .requestMatchers(HttpMethod.GET, "/api/v1/sprints", "/api/v1/sprints/**").authenticated()
-            .requestMatchers(HttpMethod.PUT, "/api/v1/sprints/**/tasks").authenticated()
-            .requestMatchers(HttpMethod.DELETE, "/api/v1/sprints/**/tasks").authenticated()
+            .requestMatchers(HttpMethod.PUT, "/api/v1/sprints/*/tasks").authenticated()
+            .requestMatchers(HttpMethod.DELETE, "/api/v1/sprints/*/tasks").authenticated()
             .requestMatchers(HttpMethod.POST, "/api/v1/sprints", "/api/v1/sprints/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
             .requestMatchers(HttpMethod.PUT, "/api/v1/sprints", "/api/v1/sprints/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
             .requestMatchers(HttpMethod.DELETE, "/api/v1/tasks/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
+            .requestMatchers(HttpMethod.DELETE, "/api/v1/tasks", "/api/v1/tasks/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
             .requestMatchers("/api/v1/tasks", "/api/v1/tasks/**").authenticated()
             .requestMatchers("/api/v1/users", "/api/v1/users/**").authenticated()
         ).sessionManagement(sessionManagement ->
