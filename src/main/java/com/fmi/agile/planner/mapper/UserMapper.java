@@ -5,9 +5,10 @@ import org.springframework.stereotype.Component;
 
 import com.fmi.agile.planner.domain.User;
 import com.fmi.agile.planner.dto.project.ProjectInfo;
+import com.fmi.agile.planner.dto.user.CreateUserAdminRequest;
 import com.fmi.agile.planner.dto.user.CreateUserRequest;
+import com.fmi.agile.planner.dto.user.UpdateUserAdminRequest;
 import com.fmi.agile.planner.dto.user.UpdateUserRequest;
-import com.fmi.agile.planner.dto.user.UserAdminRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.repository.ProjectRepository;
 import com.fmi.agile.planner.vo.UserStatus;
@@ -30,7 +31,7 @@ public class UserMapper {
         .build();
   }
 
-  public User toEntity(UserAdminRequest userRegister) {
+  public User toEntity(CreateUserAdminRequest userRegister) {
     return User.builder()
         .firstName(userRegister.firstName())
         .lastName(userRegister.lastName())
@@ -45,16 +46,14 @@ public class UserMapper {
     user.setFirstName(userRequest.firstName());
     user.setLastName(userRequest.lastName());
     user.setUsername(userRequest.username());
-    user.setPassword(passwordEncoder.encode(userRequest.password()));
     return user;
   }
 
-  public User updateUserEntity(User user, UserAdminRequest userRequest) {
+  public User updateUserEntity(User user, UpdateUserAdminRequest userRequest) {
     user.setFirstName(userRequest.firstName());
     user.setLastName(userRequest.lastName());
     user.setUsername(userRequest.username());
     user.setRole(userRequest.role());
-    user.setPassword(passwordEncoder.encode(userRequest.password()));
     user.setStatus(userRequest.status());
     return user;
   }

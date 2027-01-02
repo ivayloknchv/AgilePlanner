@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fmi.agile.planner.dto.PaginatedResponse;
+import com.fmi.agile.planner.dto.user.ChangePasswordRequest;
 import com.fmi.agile.planner.dto.user.UpdateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.service.UserService;
@@ -46,5 +47,11 @@ public class UserController {
   @ResponseStatus(HttpStatus.OK)
   public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @Valid @RequestBody UpdateUserRequest userRequest) {
     return ResponseEntity.ok(service.updateUser(id, userRequest));
+  }
+
+  @PutMapping("/{id}/password")
+  @ResponseStatus(HttpStatus.OK)
+  public ResponseEntity<UserResponse> changePassword(@PathVariable Long id, @Valid @RequestBody ChangePasswordRequest changePasswordRequest) {
+    return ResponseEntity.ok(service.changePassword(id, changePasswordRequest));
   }
 }

@@ -2,10 +2,13 @@ package com.fmi.agile.planner.service.impl;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.fmi.agile.planner.domain.User;
-import com.fmi.agile.planner.dto.user.UserAdminRequest;
+import com.fmi.agile.planner.dto.user.ChangePasswordAdminRequest;
+import com.fmi.agile.planner.dto.user.CreateUserAdminRequest;
+import com.fmi.agile.planner.dto.user.UpdateUserAdminRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.exception.AccessDeniedException;
 import com.fmi.agile.planner.exception.DuplicateEntityException;
@@ -25,6 +28,7 @@ public class AdminServiceImpl implements AdminService {
   private final AuthUtil authUtil;
   private final UserMapper userMapper;
   private final UserRepository userRepository;
+  private final PasswordEncoder passwordEncoder;
 
   @Override
   public Page<UserResponse> getPendingUsers(Pageable pageable) {
@@ -32,7 +36,7 @@ public class AdminServiceImpl implements AdminService {
   }
 
   @Override
-  public UserResponse createUser(UserAdminRequest userRequest) {
+  public UserResponse createUser(CreateUserAdminRequest userRequest) {
     if (userRequest == null) {
       throw new InvalidArgumentException(Constants.USER_REQUEST_NULL);
     } else if (!authUtil.canCreateUser()) {
@@ -47,7 +51,7 @@ public class AdminServiceImpl implements AdminService {
   }
 
   @Override
-  public UserResponse updateUser(Long id, UserAdminRequest userRequest) {
+  public UserResponse updateUser(Long id, UpdateUserAdminRequest userRequest) {
     if (id == null) {
       throw new InvalidArgumentException(Constants.USER_ID_NULL);
     } else if (userRequest == null) {
@@ -63,6 +67,23 @@ public class AdminServiceImpl implements AdminService {
 
     userRepository.save(userMapper.updateUserEntity(user, userRequest));
     return userMapper.toDTO(user);
+  }
+
+  @Override
+  public UserResponse changePassword(Long id, ChangePasswordAdminRequest changePasswordRequest) {
+    if (id == null) {
+      throw new InvalidArgumentException(Constants.USER_ID_NULL);
+    } else if (changePasswordRequest == null) {
+      throw new InvalidArgumentException(Constants.CHANGE_PASSWORD_REQUEST_NULL);
+    }
+
+    User user = userRepository.findById(id).orElseThrow(() -> new EntityNotFoundException(String.format(Constants.USER_NOT_FOUND, id)));
+    if (!authUtil.canEditUser(user)) {
+      throw new AccessDeniedException(Constants.CANNOT_EDIT_USER);
+    }
+
+    user.setPassword(passwordEncoder.encode(changePasswordRequest.newPassword()));
+    return userMapper.toDTO(userRepository.save(user));
   }
 
   @Override

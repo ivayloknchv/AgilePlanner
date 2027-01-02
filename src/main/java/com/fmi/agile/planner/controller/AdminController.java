@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.fmi.agile.planner.dto.PaginatedResponse;
-import com.fmi.agile.planner.dto.user.UserAdminRequest;
+import com.fmi.agile.planner.dto.user.ChangePasswordAdminRequest;
+import com.fmi.agile.planner.dto.user.CreateUserAdminRequest;
+import com.fmi.agile.planner.dto.user.UpdateUserAdminRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
 import com.fmi.agile.planner.service.AdminService;
 import com.fmi.agile.planner.util.PaginationUtil;
@@ -34,15 +36,21 @@ public class AdminController {
 
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
-  public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserAdminRequest userRequest) {
+  public ResponseEntity<UserResponse> createUser(@Valid @RequestBody CreateUserAdminRequest userRequest) {
     UserResponse userResponse = adminService.createUser(userRequest);
     return ResponseEntity.created(ServletUriComponentsBuilder.fromCurrentContextPath().path("/api/v1/users/{id}").buildAndExpand(userResponse.id()).toUri()).body(userResponse);
   }
 
   @PutMapping("/{id}")
   @ResponseStatus(HttpStatus.OK)
-  public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @Valid @RequestBody UserAdminRequest userRequest) {
+  public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @Valid @RequestBody UpdateUserAdminRequest userRequest) {
     return ResponseEntity.ok(adminService.updateUser(id, userRequest));
+  }
+
+  @PutMapping("/{id}/password")
+  @ResponseStatus(HttpStatus.OK)
+  public ResponseEntity<UserResponse> changePassword(@PathVariable Long id, @Valid @RequestBody ChangePasswordAdminRequest changePasswordRequest) {
+    return ResponseEntity.ok(adminService.changePassword(id, changePasswordRequest));
   }
 
   @GetMapping("/pending")

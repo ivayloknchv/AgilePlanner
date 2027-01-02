@@ -3,6 +3,7 @@ package com.fmi.agile.planner.service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import com.fmi.agile.planner.dto.user.ChangePasswordRequest;
 import com.fmi.agile.planner.dto.user.CreateUserRequest;
 import com.fmi.agile.planner.dto.user.UpdateUserRequest;
 import com.fmi.agile.planner.dto.user.UserResponse;
@@ -18,4 +19,6 @@ public interface UserService {
   UserResponse crateUser(CreateUserRequest userRequest);
 
   UserResponse updateUser(Long id, UpdateUserRequest userRequest);
+
+  UserResponse changePassword(Long id, ChangePasswordRequest changePasswordRequest);
 }

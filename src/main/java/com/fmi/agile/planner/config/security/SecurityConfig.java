@@ -48,7 +48,6 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.DELETE, "/api/v1/sprints/*/tasks").authenticated()
             .requestMatchers(HttpMethod.POST, "/api/v1/sprints", "/api/v1/sprints/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
             .requestMatchers(HttpMethod.PUT, "/api/v1/sprints", "/api/v1/sprints/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
-            .requestMatchers(HttpMethod.DELETE, "/api/v1/tasks/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
             .requestMatchers(HttpMethod.DELETE, "/api/v1/tasks", "/api/v1/tasks/**").hasAnyRole(UserRole.ADMIN.name(), UserRole.PROJECT_MANAGER.name())
             .requestMatchers("/api/v1/tasks", "/api/v1/tasks/**").authenticated()
             .requestMatchers("/api/v1/users", "/api/v1/users/**").authenticated()

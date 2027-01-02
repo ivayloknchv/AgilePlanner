@@ -44,6 +44,9 @@ public class Constants {
   public static final String USER_REQUEST_NULL = "User request cannot be null.";
   public static final String USER_ALREADY_EXISTS = "User with username '%s' already exists";
 
+  public static final String CHANGE_PASSWORD_REQUEST_NULL = "Change password request cannot be null.";
+  public static final String PASSWORDS_DO_NOT_MATCH = "Provided current password does not match the actual one.";
+
   public static final String SPRINT_ID_NULL = "Sprint Id cannot be null";
   public static final String SPRINT_REQUEST_NULL = "Sprint request cannot be null.";
   public static final String START_SPRINT_REQUEST_NULL = "Start sprint request cannot be null.";
